@@ -17,9 +17,9 @@ Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポー�
 
 参考になる同梱サンプル:
 
-- UV-Vis 波長スキャン: `samples/demo_ftir_polymer.csv`
+- UV-Vis 波長スキャン: `samples/demo_uvvis_scan.txt`
 - UV-Vis 温度スキャン（heating / cooling 対）: `samples/2_heating.txt`、`samples/2_cooling.txt`
-- FTIR: `samples/demo_uvvis_scan.txt`
+- FTIR: `samples/demo_ftir_polymer.csv`、`samples/demo_ftir_before.csv`、`samples/demo_ftir_after.csv`
 
 ---
 
