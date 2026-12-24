@@ -106,7 +106,7 @@ public partial class App : Application
         await ShowMacAppMenuDialogAsync(
             title: "About Usugumori",
             heading: "Usugumori",
-            body: $"v{version}\n\nGPC / UV-Vis / DLS 計測データの解析・可視化ツール。\nhttps://github.com/arimineyuragi/Usugumori");
+            body: $"v{version}\n\nGPC / UV-Vis / FTIR / DLS / NMR 計測データの解析・可視化ツール。\nhttps://github.com/arimineyuragi/Usugumori");
     }
 
     /// <summary>

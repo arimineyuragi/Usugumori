@@ -8,6 +8,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
 ### Added
 
 - **NMR モジュール新設**。JEOL Delta を介さず `.jdf`（1D 処理済みスペクトル）を

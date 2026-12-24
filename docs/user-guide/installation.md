@@ -1,8 +1,8 @@
 # インストール
 
-Usugumori は研究室向けのポータル（カード型ランチャー）と、3 つの解析モジュール（GPC / Spectrum / DLS）、および汎用データビューア（Data Viewer）を 1 本にまとめた self-contained 実行ファイルとして配布されます。.NET ランタイムを別途インストールする必要はなく、配布物を解凍してダブルクリックすれば起動します。
+Usugumori は研究室向けのポータル（カード型ランチャー）と、4 つの解析モジュール（GPC / Spectrum / DLS / NMR）、および汎用データビューア（Data Viewer）を 1 本にまとめた self-contained 実行ファイルとして配布されます。.NET ランタイムを別途インストールする必要はなく、配布物を解凍してダブルクリックすれば起動します。
 
-> 対象: Usugumori v1.4.1（Avalonia 主流版、`Usugumori(.exe)`）
+> 対象: Usugumori v1.5.0（Avalonia 主流版、`Usugumori(.exe)`）
 > 旧 WPF 版（`LabPlot.exe`、Windows 専用 v1.1.0 系）は本ページ末尾の補足を参照してください。
 
 ---
@@ -26,18 +26,18 @@ Usugumori は研究室向けのポータル（カード型ランチャー）と�
 リポジトリの GitHub Releases ページから、お使いの OS に合った zip を取得します。
 
 - Releases: <https://github.com/arimineyuragi/Usugumori/releases>
-- 配布物は `Usugumori-（バージョン番号）-win-x64.zip` の形式で添付されています。例えば v1.4.1 なら `Usugumori-v1.4.1-win-x64.zip` です。
+- 配布物は `Usugumori-（バージョン番号）-win-x64.zip` の形式で添付されています。例えば v1.5.0 なら `Usugumori-v1.5.0-win-x64.zip` です。
 - Windows（win-x64）/ macOS（osx-arm64）/ Linux（linux-x64）の 3 種類の zip が毎回添付されます。研究室の管理者から zip が手渡しで配布される運用も想定しています。
 - macOS 向けには、最新版を固定 URL で取得するためのバージョン番号なしの別名アセット `Usugumori-macos-arm64.zip`（中身は osx-arm64 zip と同一）も添付されます。後述のターミナルからのインストールで使います。
 - **macOS ではブラウザから zip をダウンロードしないでください。** 未署名アプリのため、ブラウザ経由で取得すると起動時に「壊れているため開けません」と表示されます。詳細と対処は「[インストール（macOS）](#インストールmacos)」を参照してください。
 
-zip の中には、ポータル本体（Windows / Linux は `Usugumori(.exe)`、macOS は `Usugumori.app` バンドル）、解析モジュール 3 つと Data Viewer の DLL、サンプルデータ用フォルダ `samples/`、必要なランタイムファイルが入っています。
+zip の中には、ポータル本体（Windows / Linux は `Usugumori(.exe)`、macOS は `Usugumori.app` バンドル）、解析モジュール 4 つと Data Viewer の DLL、サンプルデータ用フォルダ `samples/`、必要なランタイムファイルが入っています。
 
 ---
 
 ## インストール（Windows）
 
-1. 取得した zip（例: `Usugumori-v1.4.1-win-x64.zip`）を任意のフォルダに解凍します。デスクトップでもドキュメントフォルダでも構いません。
+1. 取得した zip（例: `Usugumori-v1.5.0-win-x64.zip`）を任意のフォルダに解凍します。デスクトップでもドキュメントフォルダでも構いません。
 2. 解凍してできたフォルダの中に `Usugumori.exe` があるので、ダブルクリックで起動します。
 3. 初回起動時に SmartScreen の警告（「WindowsによってPCが保護されました」）が出ることがあります。「詳細情報」をクリックしたあと「実行」を選んでください。これは未署名の配布物に対して Windows が出す標準的な警告です。
 
@@ -97,7 +97,7 @@ WSL2 + WSLg（Windows 11 標準）の環境でも GUI が立ち上がります�
 
 ![起動直後のカード型ランチャー](images/portal/00-launcher.png)
 
-カード上の「GPC」「UV-Vis」「DLS」「Viewer」をクリックすると、該当する解析ウィンドウが立ち上がります。各モジュールの操作手順は以下を参照してください。
+カード上の「GPC」「UV-Vis」「DLS」「Viewer」「NMR」をクリックすると、該当する解析ウィンドウが立ち上がります。各モジュールの操作手順は以下を参照してください。
 
 - [GPC モジュールの使い方](./gpc.md)
 - [Spectrum モジュールの使い方](./spectrum.md)
@@ -149,7 +149,7 @@ Windows 専用の旧 WPF 版（`LabPlot.exe`）は v1.1.0 系として保守さ�
 - 旧 WPF 版の入手先: 同じ Releases ページから v1.1.0 の zip を取得してください。
 - 旧 WPF 版の操作手順は、各モジュールの README（`src/LabPlot.GPC/README.md` ほか）を参照してください。本ガイド（`docs/user-guide/`）は Avalonia 主流版を主軸に書いているので、UI の細部が一部異なる可能性があります。
 
-新規利用者には Avalonia 主流版（現行 v1.4.1）を推奨します。
+新規利用者には Avalonia 主流版（現行 v1.5.0）を推奨します。
 
 ---
 
