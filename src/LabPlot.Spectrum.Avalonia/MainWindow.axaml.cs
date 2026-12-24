@@ -82,6 +82,10 @@ public partial class MainWindow : Window, IPortalFileOpener
     private AvaPlot? _spectrumPlot;
     private LegendDragController? _legendDragController;
     private PlotFastModeController? _plotFastModeController;
+
+    // 直近の描画で追加したデータの曲線。GetDatasetsToPlotWithIndices と同じ順に並ぶ。
+    private readonly List<ScottPlot.IPlottable> _curves = new();
+    private float _overlayScale = 1f;
     private bool _suppressGraphAppearanceEvents;
     private bool _suppressStyleControlEvents;
     private bool _suppressDatasetListEvents;
@@ -1379,7 +1383,7 @@ public partial class MainWindow : Window, IPortalFileOpener
                 OnLegendDragCommit);
             _legendDragController.Attach();
 
-            // パン / ホイールズーム操作中だけ AA を切って描画を軽くする。
+            // パン / ホイールズーム操作中だけ線を細く描いて軽くする。
             _plotFastModeController = new PlotFastModeController(
                 _spectrumPlot,
                 () => _spectrumPlot!.Plot.GetPlottables());
@@ -1484,6 +1488,8 @@ public partial class MainWindow : Window, IPortalFileOpener
         var yDisplayMode = GetSelectedYAxisDisplayMode();
 
         _spectrumPlot.Plot.Clear();
+        _curves.Clear();
+        _overlayScale = 1f;
         _spectrumPlot.Plot.Axes.NumericTicksBottom();
 
         var xRange = new AxisDataRange();
@@ -1502,8 +1508,10 @@ public partial class MainWindow : Window, IPortalFileOpener
             xRange.Include(dataset.XValues);
             yRange.Include(yValues);
 
-            var signal = _spectrumPlot.Plot.Add.Scatter(dataset.XValues, yValues);
-            signal.LegendText = GetSeriesLegendText(dataset, $"dataset {datasetIndex + 1}", datasetIndex);
+            var signal = CurvePlotter.AddCurve(
+                _spectrumPlot.Plot, dataset.XValues, yValues, showsMarkers: GetMarkerSize(datasetIndex) > 0);
+            _curves.Add(signal);
+            CurvePlotter.SetLegendText(signal, GetSeriesLegendText(dataset, $"dataset {datasetIndex + 1}", datasetIndex));
             ApplySeriesStyle(signal, datasetIndex);
         }
 
@@ -1587,23 +1595,21 @@ public partial class MainWindow : Window, IPortalFileOpener
         ApplyAll(plot, config, scale);
     }
 
-    private void ApplySeriesStyle(ScottPlot.Plottables.Scatter signal, int datasetIndex, float scale = 1f)
+    private void ApplySeriesStyle(ScottPlot.IPlottable curve, int datasetIndex, float scale = 1f)
     {
-        if (datasetIndex >= 0 && datasetIndex < _datasetStyles.Count)
-        {
-            var style = _datasetStyles[datasetIndex];
-            signal.LineWidth = (float)style.LineWidth * scale;
-            signal.MarkerSize = (float)style.MarkerSize * scale;
-            var hex = style.ColorHex ?? AutoLineColors[datasetIndex % AutoLineColors.Length];
-            signal.Color = ScottPlot.Color.FromHex(new[] { hex }).First();
-            return;
-        }
-
-        signal.LineWidth = (float)GraphFormattingConfig.DefaultLineWidth * scale;
-        signal.MarkerSize = (float)GraphFormattingConfig.DefaultMarkerSize * scale;
-        var fallback = AutoLineColors[Math.Max(0, datasetIndex) % AutoLineColors.Length];
-        signal.Color = ScottPlot.Color.FromHex(new[] { fallback }).First();
+        var style = datasetIndex >= 0 && datasetIndex < _datasetStyles.Count ? _datasetStyles[datasetIndex] : null;
+        var hex = style?.ColorHex ?? AutoLineColors[Math.Max(0, datasetIndex) % AutoLineColors.Length];
+        CurvePlotter.ApplyStyle(
+            curve,
+            ScottPlot.Color.FromHex(hex),
+            (float)(style?.LineWidth ?? GraphFormattingConfig.DefaultLineWidth) * scale,
+            (float)GetMarkerSize(datasetIndex) * scale);
     }
+
+    private double GetMarkerSize(int datasetIndex) =>
+        datasetIndex >= 0 && datasetIndex < _datasetStyles.Count
+            ? _datasetStyles[datasetIndex].MarkerSize
+            : GraphFormattingConfig.DefaultMarkerSize;
 
     private void ApplyExportStyleScale(float scale)
     {
@@ -1617,16 +1623,22 @@ public partial class MainWindow : Window, IPortalFileOpener
         if (_spectrumPlot is null) return;
 
         var entries = GetDatasetsToPlotWithIndices();
-        var scatters = _spectrumPlot.Plot
-            .GetPlottables()
-            .OfType<ScottPlot.Plottables.Scatter>()
-            .ToArray();
-
-        for (var i = 0; i < scatters.Length; i++)
+        for (var i = 0; i < _curves.Count; i++)
         {
             var datasetIndex = i < entries.Length ? entries[i].Index : i;
-            ApplySeriesStyle(scatters[i], datasetIndex, scale);
+            ApplySeriesStyle(_curves[i], datasetIndex, scale);
         }
+
+        // ベースラインとフィットの曲線は、色と線種を保って太さだけを出力の倍率に合わせる。
+        foreach (var overlay in _spectrumPlot.Plot.GetPlottables().OfType<ScottPlot.Plottables.Scatter>())
+        {
+            if (!_curves.Contains(overlay))
+            {
+                overlay.LineStyle.Width *= scale / _overlayScale;
+            }
+        }
+
+        _overlayScale = scale;
     }
 
     private static float GetExportStyleScale()

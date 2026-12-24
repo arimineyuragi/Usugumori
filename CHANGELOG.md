@@ -8,6 +8,18 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+### Changed
+
+- **大きなデータと重ね描きの描画を高速化** (GPC / UV-Vis / FTIR / NMR)。X が一方向に
+  並ぶ折れ線を、画面の幅に合わせて点をまとめる SignalXY で描く。
+- パン / ホイールズームの操作中は、全モジュールで線を 1 px の細線で描く。操作を
+  終えると本来の太さに戻る。NMR モジュールにもこの仕組みを追加。
+
+### Fixed
+
+- UV-Vis / FTIR: 画像を保存すると、フィット曲線と積分のベースラインの色と線種が
+  データの曲線のものに変わるのを修正。
+
 ## [1.5.0] - 2026-12-24
 
 ### Added

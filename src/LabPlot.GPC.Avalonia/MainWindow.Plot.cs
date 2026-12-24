@@ -38,10 +38,10 @@ public partial class MainWindow
                 OnLegendDragCommit);
             _legendDragController.Attach();
 
-            // パン / ホイールズーム操作中だけ AA を切って描画を軽くする。
+            // パン / ホイールズーム操作中だけ線を細く描いて軽くする。
             _plotFastModeController = new PlotFastModeController(
                 _chromatogramPlot,
-                () => _scatterPool);
+                () => _curvePool);
             _plotFastModeController.Attach();
 
             PlotContextMenu.Apply(_chromatogramPlot, () => SaveGraphButton_Click(this, new RoutedEventArgs()));
@@ -78,7 +78,7 @@ public partial class MainWindow
         // 書き換えて、過去のデータ曲線が残ったまま」というゴースト描画になる。DLS 版の
         // InitializeEmptyPlot() は最初から Plot.Clear() を呼んでいるので同じ規約に揃える。
         _chromatogramPlot.Plot.Clear();
-        _scatterPool.Clear();
+        _curvePool.Clear();
 
         _chromatogramPlot.Plot.Title(DefaultLabels.PlaceholderTitle);
         _chromatogramPlot.Plot.XLabel(DefaultLabels.PlaceholderXLabel);
@@ -390,7 +390,7 @@ public partial class MainWindow
             return;
         }
 
-        ClearScatterPool();
+        ClearCurvePool();
         _chromatogramPlot.Plot.Axes.NumericTicksBottom();
 
         var displayPointLimit = GetDisplayPointLimit(entries.Count, GetRetentionTimePointCount(entries));
@@ -405,9 +405,10 @@ public partial class MainWindow
             yRange.Include(series.YRange);
             _currentPlotUsesDownsampledData |= series.IsDownsampled;
 
-            var signal = _chromatogramPlot.Plot.Add.Scatter(series.XValues, series.YValues);
-            _scatterPool.Add(signal);
-            signal.LegendText = GetSeriesLegendText(dataset, "Signal", datasetIndex);
+            var signal = CurvePlotter.AddCurve(
+                _chromatogramPlot.Plot, series.XValues, series.YValues, showsMarkers: GetMarkerSize(datasetIndex) > 0);
+            _curvePool.Add(signal);
+            CurvePlotter.SetLegendText(signal, GetSeriesLegendText(dataset, "Signal", datasetIndex));
             ApplySeriesStyle(signal, datasetIndex);
         }
 
@@ -444,7 +445,7 @@ public partial class MainWindow
             return;
         }
 
-        ClearScatterPool();
+        ClearCurvePool();
         SetMolecularWeightLogTicks();
 
         var displayPointLimit = GetDisplayPointLimit(entries.Count, GetMolecularWeightPointCount(entries));
@@ -459,9 +460,10 @@ public partial class MainWindow
             yRange.Include(series.YRange);
             _currentPlotUsesDownsampledData |= series.IsDownsampled;
 
-            var signal = _chromatogramPlot.Plot.Add.Scatter(series.XValues, series.YValues);
-            _scatterPool.Add(signal);
-            signal.LegendText = GetSeriesLegendText(dataset, $"{dataset.Solvent}/{dataset.Detector}", datasetIndex);
+            var signal = CurvePlotter.AddCurve(
+                _chromatogramPlot.Plot, series.XValues, series.YValues, showsMarkers: GetMarkerSize(datasetIndex) > 0);
+            _curvePool.Add(signal);
+            CurvePlotter.SetLegendText(signal, GetSeriesLegendText(dataset, $"{dataset.Solvent}/{dataset.Detector}", datasetIndex));
             ApplySeriesStyle(signal, datasetIndex);
         }
 
@@ -496,23 +498,21 @@ public partial class MainWindow
         ApplyAll(plot, config, scale);
     }
 
-    private void ApplySeriesStyle(ScottPlot.Plottables.Scatter signal, int datasetIndex, float scale = 1f)
+    private void ApplySeriesStyle(ScottPlot.IPlottable curve, int datasetIndex, float scale = 1f)
     {
-        if (datasetIndex >= 0 && datasetIndex < _datasetStyles.Count)
-        {
-            var style = _datasetStyles[datasetIndex];
-            signal.LineWidth = (float)style.LineWidth * scale;
-            signal.MarkerSize = (float)style.MarkerSize * scale;
-            var hex = style.ColorHex ?? AutoLineColors[datasetIndex % AutoLineColors.Length];
-            signal.Color = ScottPlot.Color.FromHex(new[] { hex }).First();
-            return;
-        }
-
-        signal.LineWidth = (float)GraphFormattingConfig.DefaultLineWidth * scale;
-        signal.MarkerSize = (float)GraphFormattingConfig.DefaultMarkerSize * scale;
-        var fallback = AutoLineColors[Math.Max(0, datasetIndex) % AutoLineColors.Length];
-        signal.Color = ScottPlot.Color.FromHex(new[] { fallback }).First();
+        var style = datasetIndex >= 0 && datasetIndex < _datasetStyles.Count ? _datasetStyles[datasetIndex] : null;
+        var hex = style?.ColorHex ?? AutoLineColors[Math.Max(0, datasetIndex) % AutoLineColors.Length];
+        CurvePlotter.ApplyStyle(
+            curve,
+            ScottPlot.Color.FromHex(hex),
+            (float)(style?.LineWidth ?? GraphFormattingConfig.DefaultLineWidth) * scale,
+            (float)GetMarkerSize(datasetIndex) * scale);
     }
+
+    private double GetMarkerSize(int datasetIndex) =>
+        datasetIndex >= 0 && datasetIndex < _datasetStyles.Count
+            ? _datasetStyles[datasetIndex].MarkerSize
+            : GraphFormattingConfig.DefaultMarkerSize;
 
     private void ApplyExportStyleScale(float scale)
     {
@@ -526,15 +526,10 @@ public partial class MainWindow
         if (_chromatogramPlot is null) return;
 
         var entries = GetDatasetsToPlotWithIndices();
-        var scatters = _chromatogramPlot.Plot
-            .GetPlottables()
-            .OfType<ScottPlot.Plottables.Scatter>()
-            .ToArray();
-
-        for (var i = 0; i < scatters.Length; i++)
+        for (var i = 0; i < _curvePool.Count; i++)
         {
             var datasetIndex = i < entries.Length ? entries[i].Index : i;
-            ApplySeriesStyle(scatters[i], datasetIndex, scale);
+            ApplySeriesStyle(_curvePool[i], datasetIndex, scale);
         }
     }
 
@@ -677,7 +672,7 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// Removes every Scatter currently held in <see cref="_scatterPool"/>
+    /// Removes every curve currently held in <see cref="_curvePool"/>
     /// from the chromatogram plot without disturbing axes / title / legend
     /// state, then clears the pool ready to be repopulated by the next
     /// rendering pass. Replaces the broader <c>Plot.Clear()</c> call so
@@ -688,12 +683,12 @@ public partial class MainWindow
     /// ScottPlot 5.1.58 does not expose a setter on <c>Scatter.Data</c> or
     /// the underlying <c>ScatterSourceDoubleArray.Xs / Ys</c> auto-properties,
     /// so true in-place data swap is not currently possible — each refresh
-    /// still allocates a fresh Scatter per dataset. The pool gives us
+    /// still allocates a fresh plottable per dataset. The pool gives us
     /// precise lifecycle tracking and lets us avoid the wider state-reset
     /// that <c>Plot.Clear()</c> implies; data-swap recycling will become
     /// available if ScottPlot adds a public mutation surface later.
     /// </remarks>
-    private void ClearScatterPool()
+    private void ClearCurvePool()
     {
         if (_chromatogramPlot is null)
         {
@@ -701,10 +696,10 @@ public partial class MainWindow
         }
 
         var plot = _chromatogramPlot.Plot;
-        foreach (var scatter in _scatterPool)
+        foreach (var curve in _curvePool)
         {
-            plot.Remove(scatter);
+            plot.Remove(curve);
         }
-        _scatterPool.Clear();
+        _curvePool.Clear();
     }
 }

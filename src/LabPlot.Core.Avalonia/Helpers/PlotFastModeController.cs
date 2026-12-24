@@ -7,18 +7,18 @@ using ScottPlot.Avalonia;
 namespace LabPlot.Core.Avalonia.Helpers;
 
 /// <summary>
-/// マウスでのパン / ホイールズーム操作「中」だけアンチエイリアスを切って、
-/// 操作が終わった瞬間に高品質 (AA あり) で 1 回描き直す機構。
-/// 実測で 8 系列×1000 点の重ね書きにおいて、AA あり ~16.5ms/frame (60fps 境界)
-/// → AA なし ~10.2ms/frame (98fps) まで縮む。操作中は AA なしで体感 FPS を稼ぎ、
-/// 操作が止まったら 1 回だけ AA ありで清書することで、見た目の劣化を「動いている間だけ」に限定する。
+/// マウスでのパン / ホイールズーム操作「中」だけ線を 1 px の hairline で描き、
+/// 操作が終わった瞬間に本来の太さで 1 回描き直す機構。
+/// 太さのある線は 1 本ごとに輪郭の計算が要り、重ね描きではこれがフレーム時間の大半を占める。
+/// アンチエイリアスは切らない。GPU 描画では、切ると逆に遅くなる
+/// (RTX 2070 SUPER、FTIR 3839 点 × 8 系列の Scatter で、通常 63 ms、AA なし 227 ms、hairline 14 ms / frame)。
 /// </summary>
 /// <remarks>
 /// <see cref="LegendDragController"/> と同じく、購読は <see cref="RoutingStrategies.Tunnel"/>
 /// で行う。ただしこちらは observer に徹し、<c>e.Handled</c> は一切立てない
 /// (立てると <see cref="AvaPlot"/> 自身の bubble ハンドラにイベントが届かなくなり、
 /// パン / ズームそのものが止まってしまう)。あくまで「AvaPlot が今まさにパン / ズーム
-/// 操作を受けている」ことを横から観測して AA の on/off を切り替えるだけの役割。
+/// 操作を受けている」ことを横から観測して線の描き方を切り替えるだけの役割。
 ///
 /// また fast mode 中は <see cref="TopLevel.RequestAnimationFrame"/> による
 /// vsync 同期の invalidation ループを別途回す。ScottPlot.Avalonia 5.1.58 の
@@ -123,7 +123,7 @@ public sealed class PlotFastModeController
     {
         if (_active) return;
         _active = true;
-        SetAntiAlias(false);
+        SetHairline(true);
         // ここでは Refresh() を呼ばない。直後に AvaPlot 自身のパン / ズーム描画が
         // 走るので、ここで描くと二重描画になる。
         StartInvalidationLoop();
@@ -133,7 +133,7 @@ public sealed class PlotFastModeController
     {
         if (!_active) return;
         _active = false;
-        SetAntiAlias(true);
+        SetHairline(false);
         _avaPlot.Refresh();
     }
 
@@ -175,23 +175,16 @@ public sealed class PlotFastModeController
     }
 
     /// <summary>
-    /// 対象 plottable の線 / マーカーの AA を一括で切り替える。
-    /// <see cref="ScottPlot.Plottables.BarPlot"/> は <see cref="ScottPlot.IHasLine"/> も
-    /// <see cref="ScottPlot.IHasMarker"/> も実装しないため、この処理の対象外になる。
-    /// 棒は点数が少なく AA の描画コストがボトルネックにならないため、これは意図的な除外。
+    /// 対象 plottable の線を hairline (太さによらず 1 px) で描くかを一括で切り替える。
+    /// 線を持たない <see cref="ScottPlot.Plottables.BarPlot"/> などは対象外。
     /// </summary>
-    private void SetAntiAlias(bool antiAlias)
+    private void SetHairline(bool hairline)
     {
         foreach (var plottable in _getPlottables())
         {
             if (plottable is ScottPlot.IHasLine hasLine)
             {
-                hasLine.LineStyle.AntiAlias = antiAlias;
-            }
-            if (plottable is ScottPlot.IHasMarker hasMarker)
-            {
-                hasMarker.MarkerStyle.LineStyle.AntiAlias = antiAlias;
-                hasMarker.MarkerStyle.FillStyle.AntiAlias = antiAlias;
+                hasLine.LineStyle.Hairline = hairline;
             }
         }
     }

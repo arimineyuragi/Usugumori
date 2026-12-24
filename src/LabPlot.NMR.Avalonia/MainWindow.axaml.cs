@@ -50,6 +50,7 @@ public partial class MainWindow : Window, IPortalFileOpener
     private double _referenceShiftPpm;
 
     private AvaPlot? _plot;
+    private PlotFastModeController? _plotFastModeController;
     private int _activeIndex = -1;
     private bool _suppressDatasetListEvents;
     private bool _suppressStyleControlEvents;
@@ -113,6 +114,11 @@ public partial class MainWindow : Window, IPortalFileOpener
     private void OnOpenedInitializePlot(object? sender, EventArgs e)
     {
         _plot = new AvaPlot();
+
+        // パン / ホイールズーム操作中だけ線を細く描いて軽くする。
+        _plotFastModeController = new PlotFastModeController(_plot, () => _plot!.Plot.GetPlottables());
+        _plotFastModeController.Attach();
+
         PlotHost.Children.Clear();
         PlotHost.Children.Add(_plot);
         InitializeEmptyPlot();
@@ -442,9 +448,10 @@ public partial class MainWindow : Window, IPortalFileOpener
         var xMax = double.NegativeInfinity;
         foreach (var (dataset, index) in entries)
         {
-            var scatter = _plot.Plot.Add.Scatter(dataset.XValues, TransformedY(dataset, index));
-            scatter.LegendText = GetSeriesLegendText(dataset, index);
-            ApplySeriesStyle(scatter, index);
+            var curve = CurvePlotter.AddCurve(
+                _plot.Plot, dataset.XValues, TransformedY(dataset, index), showsMarkers: GetMarkerSize(index) > 0);
+            CurvePlotter.SetLegendText(curve, GetSeriesLegendText(dataset, index));
+            ApplySeriesStyle(curve, index);
 
             xMin = Math.Min(xMin, Math.Min(dataset.XValues[0], dataset.XValues[^1]));
             xMax = Math.Max(xMax, Math.Max(dataset.XValues[0], dataset.XValues[^1]));
@@ -568,14 +575,21 @@ public partial class MainWindow : Window, IPortalFileOpener
         return style is null ? y : y * style.YScale + style.YOffset;
     }
 
-    private void ApplySeriesStyle(ScottPlot.Plottables.Scatter scatter, int index)
+    private void ApplySeriesStyle(ScottPlot.IPlottable curve, int index)
     {
         var style = index >= 0 && index < _datasetStyles.Count ? _datasetStyles[index] : null;
         var hex = style?.ColorHex ?? AutoLineColors[Math.Max(0, index) % AutoLineColors.Length];
-        scatter.Color = ScottPlot.Color.FromHex(hex);
-        scatter.LineWidth = (float)(style?.LineWidth ?? GraphFormattingConfigBase.DefaultLineWidth);
-        scatter.MarkerSize = (float)(style?.MarkerSize ?? GraphFormattingConfigBase.DefaultMarkerSize);
+        CurvePlotter.ApplyStyle(
+            curve,
+            ScottPlot.Color.FromHex(hex),
+            (float)(style?.LineWidth ?? GraphFormattingConfigBase.DefaultLineWidth),
+            (float)GetMarkerSize(index));
     }
+
+    private double GetMarkerSize(int index) =>
+        index >= 0 && index < _datasetStyles.Count
+            ? _datasetStyles[index].MarkerSize
+            : GraphFormattingConfigBase.DefaultMarkerSize;
 
     private bool ShouldShowLegend(IEnumerable<int> datasetIndices)
     {

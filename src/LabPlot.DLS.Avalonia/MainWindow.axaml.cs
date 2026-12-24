@@ -169,7 +169,7 @@ public partial class MainWindow : Window, IDlsAnalysisHost, IPortalFileOpener
                 OnLegendDragCommit);
             _legendDragController.Attach();
 
-            // パン / ホイールズーム操作中だけ AA を切って描画を軽くする。
+            // パン / ホイールズーム操作中だけ線を細く描いて軽くする。
             _plotFastModeController = new PlotFastModeController(
                 _plot,
                 () => _plottablePool);
