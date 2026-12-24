@@ -2,7 +2,7 @@
 
 Usugumori の配布物に同梱されている `Usugumori(.exe)` は、4 つの解析モジュール（GPC / Spectrum / DLS / NMR）と汎用データビューア（Data Viewer）を 1 本にまとめたポータル（ランチャー）です。各モジュールはクラスライブラリとしてポータルに組み込まれているので、配布物の中に「単独で起動できる exe」は他にありません。
 
-> 対象: Usugumori v1.5.0（Avalonia 主流版）
+> 対象: Usugumori v1.5.1（Avalonia 主流版）
 
 ---
 

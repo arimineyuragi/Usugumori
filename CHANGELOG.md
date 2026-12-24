@@ -8,6 +8,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-24
+
 ### Changed
 
 - **大きなデータと重ね描きの描画を高速化** (GPC / UV-Vis / FTIR / NMR)。X が一方向に

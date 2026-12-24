@@ -2,7 +2,7 @@
 
 Usugumori を使っていてつまずきやすいポイントと、その対処方法をまとめました。それぞれの症状ごとに、まず試してほしい項目を順に並べています。
 
-> 対象: Usugumori v1.5.0（Avalonia 主流版）
+> 対象: Usugumori v1.5.1（Avalonia 主流版）
 
 ---
 
@@ -98,7 +98,7 @@ Usugumori を使っていてつまずきやすいポイントと、その対処�
 ```text
 ## 環境
 - OS: （例: Windows 11 23H2 / macOS 14.2 / Ubuntu 22.04 LTS）
-- Usugumori のバージョン: （例: v1.5.0、配布 zip の名前で OK）
+- Usugumori のバージョン: （例: v1.5.1、配布 zip の名前で OK）
 - 対象モジュール: （GPC / Spectrum / DLS / Viewer）
 
 ## 発生した症状

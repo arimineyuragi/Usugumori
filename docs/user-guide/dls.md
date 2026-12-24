@@ -2,7 +2,7 @@
 
 Malvern Zetasizer の DLS（動的光散乱）測定ブックを読み込んで、粒径分布と自己相関関数を可視化し、キュムラント解析で Z-average / PdI / 流体力学半径を算出するモジュールです。
 
-> 対象: Usugumori v1.5.0（Avalonia 主流版）
+> 対象: Usugumori v1.5.1（Avalonia 主流版）
 
 ---
 

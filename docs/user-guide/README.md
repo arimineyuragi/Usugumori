@@ -8,7 +8,7 @@ Usugumori は、Shimadzu LabSolutions（GPC）/ JASCO V-750（UV-Vis・FTIR）/ 
 
 ## 対象バージョン
 
-このガイドは **Avalonia 主流版 v1.5.0（`Usugumori`）** を主軸に書いています。Windows 専用の旧 WPF 版（`LabPlot.exe`、v1.1.0 系）も基本的な操作は同じですが、配布物の入手先と一部の見た目が異なります。違いは [FAQ](./faq.md) の「旧 WPF 版（v1.1.0）と何が違う？」を参照してください。
+このガイドは **Avalonia 主流版 v1.5.1（`Usugumori`）** を主軸に書いています。Windows 専用の旧 WPF 版（`LabPlot.exe`、v1.1.0 系）も基本的な操作は同じですが、配布物の入手先と一部の見た目が異なります。違いは [FAQ](./faq.md) の「旧 WPF 版（v1.1.0）と何が違う？」を参照してください。
 
 ---
 

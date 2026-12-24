@@ -2,7 +2,7 @@
 
 UV-Vis 波長スキャン・温度スキャン・FTIR スペクトルの可視化と解析を行うモジュールです。JASCO Spectra Manager の TXT / CSV エクスポートを読み込み、ScottPlot による即時プレビュー、ピーク検出、領域積分、Beer-Lambert 検量線、Tc（曇点温度）推定までを 1 つのウィンドウから扱えます。
 
-> 対象: Usugumori v1.5.0（Avalonia 主流版）
+> 対象: Usugumori v1.5.1（Avalonia 主流版）
 
 ---
 

@@ -2,7 +2,7 @@
 
 GPC（ゲル浸透クロマトグラフィー）の測定データを読み込んで、クロマトグラムや分子量分布を表示し、PNG / SVG / Excel / CSV として書き出すためのモジュールです。Shimadzu LabSolutions の TXT エクスポート、または `Time, Signal` 形式の CSV / TSV に対応しています。
 
-> 対象: Usugumori v1.5.0（Avalonia 主流版）
+> 対象: Usugumori v1.5.1（Avalonia 主流版）
 
 ---
 
