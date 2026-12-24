@@ -71,7 +71,7 @@ jobs:
       # 別名アセットを添付する。
       - name: Copy stable-named macOS asset
         shell: bash
-        run: cp "dist/LabPlot-${{ steps.meta.outputs.tag }}-osx-arm64.zip" dist/LabPlot-macos-arm64.zip
+        run: cp "dist/Usugumori-${{ steps.meta.outputs.tag }}-osx-arm64.zip" dist/Usugumori-macos-arm64.zip
 
       - name: Extract release notes from CHANGELOG
         id: notes
@@ -102,17 +102,17 @@ jobs:
           name: ${{ steps.meta.outputs.tag }}
           body: ${{ steps.notes.outputs.body }}
           files: |
-            dist/LabPlot-${{ steps.meta.outputs.tag }}-win-x64.zip
-            dist/LabPlot-${{ steps.meta.outputs.tag }}-osx-arm64.zip
-            dist/LabPlot-${{ steps.meta.outputs.tag }}-linux-x64.zip
-            dist/LabPlot-macos-arm64.zip
+            dist/Usugumori-${{ steps.meta.outputs.tag }}-win-x64.zip
+            dist/Usugumori-${{ steps.meta.outputs.tag }}-osx-arm64.zip
+            dist/Usugumori-${{ steps.meta.outputs.tag }}-linux-x64.zip
+            dist/Usugumori-macos-arm64.zip
           fail_on_unmatched_files: true
 
       - name: Upload artifacts (dry run)
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: labplot-${{ steps.meta.outputs.version }}-dist
-          path: dist/LabPlot-*.zip
+          name: usugumori-${{ steps.meta.outputs.version }}-dist
+          path: dist/Usugumori-*.zip
           retention-days: 7
           if-no-files-found: error

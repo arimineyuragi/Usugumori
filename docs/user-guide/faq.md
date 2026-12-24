@@ -86,7 +86,7 @@ PNG 出力は 300 dpi、ピクセルサイズで 3600 × 2160 です（アスペ
 
 ## ScottPlot のグラフを EPS や PDF で出したいです
 
-LabPlot は PNG（300 dpi）と SVG の 2 種類で出力します。EPS や PDF が必要な場合は、SVG として出力したあとに Inkscape や Adobe Illustrator などで変換してください。SVG はベクター形式なので、変換時に画質劣化はありません。
+Usugumori は PNG（300 dpi）と SVG の 2 種類で出力します。EPS や PDF が必要な場合は、SVG として出力したあとに Inkscape や Adobe Illustrator などで変換してください。SVG はベクター形式なので、変換時に画質劣化はありません。
 
 ---
 
@@ -94,7 +94,7 @@ LabPlot は PNG（300 dpi）と SVG の 2 種類で出力します。EPS や PDF
 
 GitHub の Issues ページに投稿してください。
 
-- Issues: <https://github.com/arimineyuragi/LabPlot/issues>
+- Issues: <https://github.com/arimineyuragi/Usugumori/issues>
 
 報告に含めると有り難い情報は次のとおりです。
 
@@ -102,7 +102,7 @@ GitHub の Issues ページに投稿してください。
 - 操作の流れ（どのモジュールで、どのファイルを開いて、どのボタンを押したか）
 - 期待した挙動と、実際の挙動の差
 - OS とそのバージョン
-- LabPlot のバージョン
+- Usugumori のバージョン
 - `shell-error.log` の中身（[ログの場所](./portal.md#ログの場所) を参照）
 
 詳細なテンプレートは [トラブルシューティング](./troubleshooting.md) の最後のセクションにあります。

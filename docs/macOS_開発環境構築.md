@@ -1,6 +1,6 @@
-# Apple Silicon 実機への LabPlot 開発環境構築手順
+# Apple Silicon 実機への Usugumori 開発環境構築手順
 
-まっさらな Apple Silicon Mac (M1 / M2 / M3 / M4 系) に LabPlot
+まっさらな Apple Silicon Mac (M1 / M2 / M3 / M4 系) に Usugumori
 (`.NET 10 / Avalonia`) のソースから動かせる開発環境をセットアップする
 ための内部ドキュメント。Avalonia 主流化以降、macOS 側 (`osx-arm64`) の
 実機検証 / 不具合切り分けに使う想定。
@@ -51,7 +51,7 @@ Homebrew が一番速い。Apple Silicon のデフォルト prefix は `/opt/hom
 # 完了時に表示される 'eval "$(/opt/homebrew/bin/brew shellenv)"' を .zprofile に追記
 ```
 
-LabPlot 開発で実際に使うのは:
+Usugumori 開発で実際に使うのは:
 
 ```bash
 brew install gh         # GitHub Release 作成 / PR レビュー
@@ -81,7 +81,7 @@ Apple Silicon 版バイナリ。Homebrew の `dotnet-sdk` formula は更新が
 
 ### 2.2 Rosetta は不要
 
-LabPlot は `osx-arm64` ネイティブビルドだけを配布している (`osx-x64` 配布は
+Usugumori は `osx-arm64` ネイティブビルドだけを配布している (`osx-x64` 配布は
 将来検討)。Rosetta 2 を入れる必要はない。
 
 ### 2.3 NuGet キャッシュ
@@ -108,7 +108,7 @@ gh auth login
 # HTTPS + ブラウザ認証を選択
 ```
 
-このリポジトリは `https://github.com/arimineyuragi/LabPlot.git` を origin と
+このリポジトリは `https://github.com/arimineyuragi/Usugumori.git` を origin と
 する想定。SSH を使いたい場合は `gh ssh-key add` で公開鍵を登録するか、
 通常の `~/.ssh/id_ed25519` 経由で構わない。
 
@@ -120,8 +120,8 @@ gh auth login
 
 ```bash
 mkdir -p ~/Code && cd ~/Code
-git clone https://github.com/arimineyuragi/LabPlot.git
-cd LabPlot
+git clone https://github.com/arimineyuragi/Usugumori.git
+cd Usugumori
 git switch main
 git log --oneline -5
 ```
@@ -155,7 +155,7 @@ dotnet build   src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj -c Debug
 dotnet run --project src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj
 ```
 
-LabPlot Portal が立ち上がり、GPC / Spectrum / DLS のタイルが表示されれば
+Usugumori Portal が立ち上がり、GPC / Spectrum / DLS のタイルが表示されれば
 OK。各タイルから個別モジュールを起動して、Window が描けるところまで
 確認する。
 
@@ -170,12 +170,12 @@ dotnet publish src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj \
   -p:Version=1.3.3
 ```
 
-成果物は `src/LabPlot.Shell.Avalonia/bin/Release/net10.0/osx-arm64/publish/LabPlot.app`。
+成果物は `src/LabPlot.Shell.Avalonia/bin/Release/net10.0/osx-arm64/publish/Usugumori.app`。
 Publish ターゲット完了後に `LabPlot.Shell.Avalonia.csproj` の MacOSAppBundle
 target が自動で `.app` バンドル化する (Contents/MacOS に実行ファイルと dylib、
 Contents/Resources に app-icon.icns、Contents/Info.plist に macOS/Info.plist の
 バージョン置換版)。Finder でダブルクリック起動でき、Dock には .icns 由来の
-LabPlot アイコンが表示される。初回は Gatekeeper の警告が出る (詳細は 7 章)。
+Usugumori アイコンが表示される。初回は Gatekeeper の警告が出る (詳細は 7 章)。
 
 ### 5.4 ユニットテスト
 
@@ -223,13 +223,13 @@ Avalonia の XAML プレビューは Rider 標準で動く (拡張不要)。
 
 ### 7.1 Gatekeeper / Quarantine
 
-`dotnet publish` で作った `LabPlot.app` は未署名なので、初回ダブルクリック
+`dotnet publish` で作った `Usugumori.app` は未署名なので、初回ダブルクリック
 すると「開発元を確認できない」ダイアログで起動拒否される。回避策:
 
 ```bash
 # .app バンドル全体から quarantine 属性を外す (-r で再帰)
 xattr -dr com.apple.quarantine \
-  src/LabPlot.Shell.Avalonia/bin/Release/net10.0/osx-arm64/publish/LabPlot.app
+  src/LabPlot.Shell.Avalonia/bin/Release/net10.0/osx-arm64/publish/Usugumori.app
 
 # あるいは右クリック → 「開く」→ ダイアログで「開く」を押す (1 回で永続化)
 ```
@@ -240,7 +240,7 @@ xattr -dr com.apple.quarantine \
 
 ### 7.2 AppData の物理パス
 
-LabPlot は `RecentFilesStore` / `WindowStateStore` / `SolventPresetStore` が
+Usugumori は `RecentFilesStore` / `WindowStateStore` / `SolventPresetStore` が
 `Environment.SpecialFolder.ApplicationData` 配下に JSON を吐く。.NET 5 以降の
 macOS 実装ではここが:
 
@@ -303,7 +303,7 @@ FontSize 連動で広げた fix (`07166f6`) が macOS でも効くかは実機�
 
 Windows 側で済んでいる項目に加えて、以下を実機確認する:
 
-1. **Portal 起動**: タスクバー (Dock) アイコンが LabPlot アイコンになる
+1. **Portal 起動**: タスクバー (Dock) アイコンが Usugumori アイコンになる
 2. **3 モジュール起動**: GPC / Spectrum / DLS それぞれ Window が描ける
 3. **ファイル D&D**: Finder からの D&D が各 MainWindow で効く
 4. **「開く」ダイアログ**: NSOpenPanel が出てファイル選択できる
@@ -337,7 +337,7 @@ Windows 側で済んでいる項目に加えて、以下を実機確認する:
 | --- | --- |
 | `dotnet` コマンドが見つからない | PATH に `/usr/local/share/dotnet` が無い。ターミナルを開き直すか `.zprofile` に追記 |
 | ビルド時に `MSB4019: ... .NETCoreApp,Version=v10.0 ... was not found` | SDK バージョンが古い。`dotnet --list-sdks` で 10.x が入っているか確認 |
-| `LabPlot.Avalonia` を起動すると即終了 | quarantine 属性 (7.1 参照)。`xattr -dr com.apple.quarantine ...` |
+| `Usugumori` を起動すると即終了 | quarantine 属性 (7.1 参照)。`xattr -dr com.apple.quarantine ...` |
 | 日本語が `□□□` になる | フォント解決失敗。Avalonia 11 の最新版で再ビルドすると直る場合が多い |
 | ScottPlot の描画が真っ黒 | SkiaSharp の依存ライブラリ未配置。`dotnet publish` で `--self-contained` を必ず付ける |
 | `dotnet test` が異常終了 | `~/.dotnet/` の壊れたキャッシュ。`rm -rf ~/.dotnet/` で再生成 |
@@ -391,15 +391,15 @@ scripts/publish-macos.sh
 内部で:
 
 1. `dotnet publish` (`-c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true`)
-2. `LabPlot.app/Contents/MacOS/` 配下の dylib / 実行ファイルを再帰的に
+2. `Usugumori.app/Contents/MacOS/` 配下の dylib / 実行ファイルを再帰的に
    `codesign --options runtime --timestamp --entitlements …` で署名
-3. `LabPlot.app` 全体を同じオプションで署名
+3. `Usugumori.app` 全体を同じオプションで署名
 4. `ditto -c -k --keepParent` で zip を作成 (Apple 推奨。`zip` だと拡張属性が
    落ちて notarize 検証エラーになる)
 5. `xcrun notarytool submit --wait` で Apple の公証サーバに送信し、Accepted
    が返るまで待機 (2〜10 分、Apple のキュー次第)
 6. `xcrun stapler staple` で公証チケットを `.app` に同梱
-7. ステープル後に zip を作り直して `dist/LabPlot-<version>-<rid>.zip`
+7. ステープル後に zip を作り直して `dist/Usugumori-<version>-<rid>.zip`
 
 `LABPLOT_VERSION=1.3.2 LABPLOT_RID=osx-arm64 scripts/publish-macos.sh` のように
 環境変数で上書き可能。RID は `osx-arm64` (Apple Silicon) と `osx-x64` (Intel Mac)
@@ -421,9 +421,9 @@ scripts/publish-macos.sh
 スクリプト末尾で自動で:
 
 ```bash
-codesign --verify --strict --verbose=2 LabPlot.app   # 署名整合性
-spctl --assess --type execute --verbose=2 LabPlot.app # Gatekeeper assessment
-xcrun stapler validate LabPlot.app                   # 公証チケット同梱確認
+codesign --verify --strict --verbose=2 Usugumori.app   # 署名整合性
+spctl --assess --type execute --verbose=2 Usugumori.app # Gatekeeper assessment
+xcrun stapler validate Usugumori.app                   # 公証チケット同梱確認
 ```
 
 を走らせる。`spctl` で `accepted, source=Notarized Developer ID` が出れば、
@@ -436,7 +436,7 @@ xcrun stapler validate LabPlot.app                   # 公証チケット同梱�
 | 症状 | 原因と対処 |
 | --- | --- |
 | `notarytool` が `Invalid` で返る | `xcrun notarytool log <submission-id>` でログ JSON を取得。`code-signature-flags` や `hardened` の欠如が典型。`--options runtime` を付け忘れていないか確認 |
-| ステープル後の .app が `Killed: 9` で起動しない | entitlements の 3 項目が反映されていない。`codesign -d --entitlements - LabPlot.app` で表示して確認 |
+| ステープル後の .app が `Killed: 9` で起動しない | entitlements の 3 項目が反映されていない。`codesign -d --entitlements - Usugumori.app` で表示して確認 |
 | `Developer ID Application: ...` 証明書が見つからない | `security find-identity -v -p codesigning` で表示されないなら Keychain への取り込み失敗。`.cer` をダブルクリックし直す |
 | `notarytool submit` で `Forbidden` | app-specific password の typo か、Team ID / Apple ID の組み合わせ違い。Apple Developer サイトの "Team Membership" でも Team ID を再確認 |
 | zip 内の .app が破損しているとはじかれる | `ditto` を使う。`zip -r` だと拡張属性 / シンボリックリンク / Resource Fork が落ちる |

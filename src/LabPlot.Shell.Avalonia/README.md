@@ -2,7 +2,7 @@
 
 > **利用者向け操作手順は [`docs/user-guide/portal.md`](../../docs/user-guide/portal.md) を参照してください。** 本書は開発者向けです。
 
-LabPlot の **主流系統** ポータルアプリです。3 つの解析モジュール（GPC / Spectrum / DLS）と汎用データビューア（Data Viewer）を 1 本の self-contained 実行ファイル `LabPlot.Avalonia` にまとめ、Windows / macOS / Linux 共通のカード型ランチャー画面から起動できます。
+Usugumori の **主流系統** ポータルアプリです。3 つの解析モジュール（GPC / Spectrum / DLS）と汎用データビューア（Data Viewer）を 1 本の self-contained 実行ファイル `Usugumori` にまとめ、Windows / macOS / Linux 共通のカード型ランチャー画面から起動できます。
 
 > 保守用の WPF 系統には [`src/LabPlot.Shell`](../LabPlot.Shell/)（`LabPlot.exe`、Windows 専用）があり、新機能・バグ修正は本プロジェクトを優先して受けます。
 
@@ -10,7 +10,7 @@ LabPlot の **主流系統** ポータルアプリです。3 つの解析モジ�
 
 ## 1. ポータルの動作
 
-`LabPlot.Avalonia(.exe)` をダブルクリックすると 540×620 のカード型ランチャー（2×2 UniformGrid）が開きます。GPC / UV-Vis / DLS / Viewer のいずれかをクリックするとそのウィンドウが立ち上がります。各解析モジュールはクラスライブラリとして組み込まれているので、ポータルが唯一の実行可能アプリです。
+`Usugumori(.exe)` をダブルクリックすると 540×620 のカード型ランチャー（2×2 UniformGrid）が開きます。GPC / UV-Vis / DLS / Viewer のいずれかをクリックするとそのウィンドウが立ち上がります。各解析モジュールはクラスライブラリとして組み込まれているので、ポータルが唯一の実行可能アプリです。
 
 - 同じモジュールを 2 回開こうとすると既存ウィンドウをアクティブ化（`OpenSingleton<TWindow>` / `TryActivateExistingWindow<TWindow>`）
 - Portal を × で閉じると子ウィンドウもまとめて閉じる（`ShutdownMode = OnMainWindowClose`）
@@ -48,7 +48,7 @@ dotnet run --project src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj
 # Skip build, launch existing exe
 .\tools\run-avalonia.ps1 -NoBuild
 
-# Stop existing LabPlot.Avalonia processes and shut down dotnet build server
+# Stop existing Usugumori processes and shut down dotnet build server
 .\tools\run-avalonia.ps1 -KillOnly
 ```
 
@@ -75,7 +75,7 @@ dotnet publish src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj -c Relea
 dotnet publish src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true
 ```
 
-成果物は `bin/Release/net10.0/<rid>/publish/LabPlot.Avalonia(.exe)` に出力されます。GPC / Spectrum / DLS の `samples/` は ProjectReference 経由でこの publish フォルダに同梱されるので、`publish/` フォルダごと zip にして配布してください。DLS の合成データ（`demo.xlsx`）は `tools/DlsSampleGenerator` で生成され `src/LabPlot.DLS/samples/` にコミット済みなので、`dotnet publish` から見ると他モジュールと同じパターンで取り込まれます。
+成果物は `bin/Release/net10.0/<rid>/publish/Usugumori(.exe)` に出力されます。GPC / Spectrum / DLS の `samples/` は ProjectReference 経由でこの publish フォルダに同梱されるので、`publish/` フォルダごと zip にして配布してください。DLS の合成データ（`demo.xlsx`）は `tools/DlsSampleGenerator` で生成され `src/LabPlot.DLS/samples/` にコミット済みなので、`dotnet publish` から見ると他モジュールと同じパターンで取り込まれます。
 
 動作検証:
 
@@ -101,4 +101,4 @@ ErrorLogWriter.cs           OS 別ログパスへの例外ログ書き出し
 - `LabPlot.GPC.Avalonia` / `LabPlot.Spectrum.Avalonia` / `LabPlot.DLS.Avalonia` / `LabPlot.Viewer.Avalonia` — 各モジュール（library）
 - `Avalonia 11.3.14` / `Avalonia.Themes.Fluent 11.3.14` / `Avalonia.Desktop 11.3.14`
 
-ターゲット: `net10.0`、`OutputType=WinExe`、`AssemblyName=LabPlot.Avalonia`（Windows / macOS / Linux 共通バイナリ）。
+ターゲット: `net10.0`、`OutputType=WinExe`、`AssemblyName=Usugumori`（Windows / macOS / Linux 共通バイナリ）。

@@ -94,7 +94,7 @@ public partial class App : Application
         var logPath = WriteExceptionLog(exception);
         // Avalonia には標準 MessageBox が無いので、ログを残しつつ Debug 出力に流す。
         // GUI 通知は Phase 7 後半で簡易 Dialog Window を整備する予定。
-        System.Diagnostics.Debug.WriteLine($"[LabPlot.Avalonia] Fatal: {exception.Message} (log: {logPath})");
+        System.Diagnostics.Debug.WriteLine($"[Usugumori] Fatal: {exception.Message} (log: {logPath})");
     }
 
     // ---------- macOS アプリメニュー (App.axaml の NativeMenu からハンドリング) ----------
@@ -104,9 +104,9 @@ public partial class App : Application
     {
         var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "(dev build)";
         await ShowMacAppMenuDialogAsync(
-            title: "About LabPlot",
-            heading: "LabPlot",
-            body: $"v{version}\n\nGPC / UV-Vis / DLS 計測データの解析・可視化ツール。\nhttps://github.com/arimineyuragi/LabPlot");
+            title: "About Usugumori",
+            heading: "Usugumori",
+            body: $"v{version}\n\nGPC / UV-Vis / DLS 計測データの解析・可視化ツール。\nhttps://github.com/arimineyuragi/Usugumori");
     }
 
     /// <summary>
@@ -119,7 +119,7 @@ public partial class App : Application
         await ShowMacAppMenuDialogAsync(
             title: "Preferences",
             heading: "Preferences",
-            body: "LabPlot は専用の設定 Window を持たない。\n書式 / 既定の出力フォルダ / 凡例フォントなどは各モジュール (GPC / UV-Vis / DLS) の「軸範囲」「グラフ書式」パネルに直接ぶら下がっている。");
+            body: "Usugumori は専用の設定 Window を持たない。\n書式 / 既定の出力フォルダ / 凡例フォントなどは各モジュール (GPC / UV-Vis / DLS) の「軸範囲」「グラフ書式」パネルに直接ぶら下がっている。");
     }
 
     /// <summary>
@@ -130,7 +130,7 @@ public partial class App : Application
     {
         var dialog = new Window
         {
-            Title = $"LabPlot — {title}",
+            Title = $"Usugumori — {title}",
             Width = 380,
             Height = 220,
             CanResize = false,

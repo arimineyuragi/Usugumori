@@ -1,14 +1,14 @@
-# LabPlot 利用者向けガイド
+# Usugumori 利用者向けガイド
 
-LabPlot は、Shimadzu LabSolutions（GPC）/ JASCO V-750（UV-Vis・FTIR）/ Malvern Zetasizer（DLS）といった研究室の測定装置から出力されたデータを読み込んで、グラフ表示・書式調整・解析・PNG / SVG / Excel / CSV 書き出しを行うデスクトップアプリです。3 つの解析モジュールと、装置を限定しない汎用データビューア（Data Viewer）が 1 本のポータル（ランチャー）に同梱されており、Windows / macOS / Linux のどれでも同じ感覚で使えます。
+Usugumori は、Shimadzu LabSolutions（GPC）/ JASCO V-750（UV-Vis・FTIR）/ Malvern Zetasizer（DLS）といった研究室の測定装置から出力されたデータを読み込んで、グラフ表示・書式調整・解析・PNG / SVG / Excel / CSV 書き出しを行うデスクトップアプリです。3 つの解析モジュールと、装置を限定しない汎用データビューア（Data Viewer）が 1 本のポータル（ランチャー）に同梱されており、Windows / macOS / Linux のどれでも同じ感覚で使えます。
 
-このガイドは「LabPlot を使ってグラフを 1 枚作るまで」「装置からデータを取り出す手順」「困ったときの対処」を、初めての利用者でも追えるレベルでまとめたものです。開発者向けのビルド手順や API 仕様は対象外なので、コードに手を入れたい場合はリポジトリ直下の [README.md](../../README.md) と各モジュールの README を参照してください。
+このガイドは「Usugumori を使ってグラフを 1 枚作るまで」「装置からデータを取り出す手順」「困ったときの対処」を、初めての利用者でも追えるレベルでまとめたものです。開発者向けのビルド手順や API 仕様は対象外なので、コードに手を入れたい場合はリポジトリ直下の [README.md](../../README.md) と各モジュールの README を参照してください。
 
 ---
 
 ## 対象バージョン
 
-このガイドは **Avalonia 主流版 v1.4.1（`LabPlot.Avalonia`）** を主軸に書いています。Windows 専用の旧 WPF 版（`LabPlot.exe`、v1.1.0 系）も基本的な操作は同じですが、配布物の入手先と一部の見た目が異なります。違いは [FAQ](./faq.md) の「旧 WPF 版（v1.1.0）と何が違う？」を参照してください。
+このガイドは **Avalonia 主流版 v1.4.1（`Usugumori`）** を主軸に書いています。Windows 専用の旧 WPF 版（`LabPlot.exe`、v1.1.0 系）も基本的な操作は同じですが、配布物の入手先と一部の見た目が異なります。違いは [FAQ](./faq.md) の「旧 WPF 版（v1.1.0）と何が違う？」を参照してください。
 
 ---
 

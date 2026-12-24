@@ -19,9 +19,9 @@ UV-Vis 波長スキャン・温度スキャン・FTIR スペクトルの可視�
 
 ## 1. インストール
 
-研究室で配布された **LabPlot ポータル** (`LabPlot.exe`、自己完結型ビルド) を任意のフォルダに置いて、ダブルクリックで起動します。表示されるカード型ランチャーから「UV-Vis」を選択するとこのアプリが立ち上がります。.NET ランタイムの別途インストールは不要です。
+研究室で配布された **Usugumori ポータル** (`LabPlot.exe`、自己完結型ビルド) を任意のフォルダに置いて、ダブルクリックで起動します。表示されるカード型ランチャーから「UV-Vis」を選択するとこのアプリが立ち上がります。.NET ランタイムの別途インストールは不要です。
 
-> 同じフォルダ内の `samples/` には、動作確認用の波長スキャン CSV（`demo_ftir_…`、`demo_ftir_before` / `…_after_process`）、温度スキャン TXT 対（`2_heating.txt` / `2_cooling.txt`）、FTIR TXT（`demo_uvvis_scan.txt`）が同梱されています。
+> 同じフォルダ内の `samples/` には、動作確認用の波長スキャン TXT（`demo_uvvis_scan.txt`）、温度スキャン TXT 対（`demo_heating.txt` / `demo_cooling.txt`）、FTIR CSV 対（`demo_ftir_before.csv` / `demo_ftir_after.csv`）が同梱されています。
 
 ---
 
@@ -112,7 +112,7 @@ dotnet build Spectrum_Visualization.slnx
 dotnet test SpectrumAnalyzer.Tests/SpectrumAnalyzer.Tests.csproj
 ```
 
-このアプリは LabPlot ポータルから起動するクラスライブラリとして組み込まれています。`Spectrum_Visualization.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell` をスタートアップに指定し、ポータルのカードから UV-Vis を起動してください。なお `Themes/CommonStyles.xaml`（DataGrid 系 4 style + `BoolToVisibility` converter）は `MainWindow` と `CalibrationCurveWindow` の `Window.Resources` から個別に Pack URI で merge する形に変更しています（旧 `App.xaml` を削除したため）。
+このアプリは Usugumori ポータルから起動するクラスライブラリとして組み込まれています。`Spectrum_Visualization.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell` をスタートアップに指定し、ポータルのカードから UV-Vis を起動してください。なお `Themes/CommonStyles.xaml`（DataGrid 系 4 style + `BoolToVisibility` converter）は `MainWindow` と `CalibrationCurveWindow` の `Window.Resources` から個別に Pack URI で merge する形に変更しています（旧 `App.xaml` を削除したため）。
 
 配布用の単一 exe を作成（リポジトリ直下から実行）:
 

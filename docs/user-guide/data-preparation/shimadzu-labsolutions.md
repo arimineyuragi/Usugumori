@@ -1,13 +1,13 @@
 # Shimadzu LabSolutions のデータ準備（GPC 用）
 
-Shimadzu LabSolutions で取得した GPC 測定データを LabPlot の [GPC モジュール](../gpc.md) で開くためのガイドです。
+Shimadzu LabSolutions で取得した GPC 測定データを Usugumori の [GPC モジュール](../gpc.md) で開くためのガイドです。
 
 > 対象モジュール: [GPC](../gpc.md)
 > 対象装置: Shimadzu LabSolutions（GPC）
 
 ---
 
-## LabPlot 側が期待するファイル形式
+## Usugumori 側が期待するファイル形式
 
 GPC モジュールは次のいずれかの形式を読み込めます。
 
@@ -42,7 +42,7 @@ Time, Signal
 >
 > このセクションには Shimadzu LabSolutions のソフト上での具体的な操作手順（メニュー名・ダイアログ・推奨設定）を追記する予定です。実機環境での確認後に埋めます。
 >
-> 暫定的には、**LabSolutions の標準的なテキストエクスポート機能** を使ってください。エクスポートしたファイルがそのまま LabPlot で開けるはずです。複数ピークの解析結果（Mn / Mw / Đ）が必要な場合は、エクスポート時に `Average Molecular Weight Table` を含める設定にしておくと便利です。
+> 暫定的には、**LabSolutions の標準的なテキストエクスポート機能** を使ってください。エクスポートしたファイルがそのまま Usugumori で開けるはずです。複数ピークの解析結果（Mn / Mw / Đ）が必要な場合は、エクスポート時に `Average Molecular Weight Table` を含める設定にしておくと便利です。
 
 ---
 
@@ -63,11 +63,11 @@ GPC モジュールで分子量分布を表示するには、別途較正曲線 
 
 **Mn / Mw が表示されない**
 
-- LabSolutions の TXT に `Average Molecular Weight Table` が含まれているかを確認してください。エクスポート設定で表を含めない選択をすると LabPlot 側でも数値が出ません。
+- LabSolutions の TXT に `Average Molecular Weight Table` が含まれているかを確認してください。エクスポート設定で表を含めない選択をすると Usugumori 側でも数値が出ません。
 - 較正曲線 JSON を読み込み、「分子量表示」にチェックを入れているかも確認してください。
 
 **読み込めるが数値の単位がおかしい**
 
-- 装置側でのエクスポート時の単位（分・秒、mV・任意単位 など）と、LabPlot 側で表示している軸ラベルの単位を見比べてください。装置設定で意図せず単位が変わっていることがあります。
+- 装置側でのエクスポート時の単位（分・秒、mV・任意単位 など）と、Usugumori 側で表示している軸ラベルの単位を見比べてください。装置設定で意図せず単位が変わっていることがあります。
 
 そのほかのトラブルは [トラブルシューティング](../troubleshooting.md) を参照してください。

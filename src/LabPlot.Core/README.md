@@ -1,6 +1,6 @@
 # LabPlot.Core
 
-LabPlot の各アプリ（GPC / Spectrum / DLS、今後の追加アプリも含む）が共有する WPF 非依存の解析・セッション・エクスポート基盤です。`net10.0` をターゲットにし、ScottPlot 5.x への薄い依存だけを持ちます。WPF を参照していないので、将来の Avalonia 移植や CLI ラッパからも同じコードパスを呼べます。
+Usugumori の各アプリ（GPC / Spectrum / DLS、今後の追加アプリも含む）が共有する WPF 非依存の解析・セッション・エクスポート基盤です。`net10.0` をターゲットにし、ScottPlot 5.x への薄い依存だけを持ちます。WPF を参照していないので、将来の Avalonia 移植や CLI ラッパからも同じコードパスを呼べます。
 
 含まれる主なコンポーネント:
 

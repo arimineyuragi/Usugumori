@@ -1,8 +1,8 @@
 # LabPlot.Core.Wpf
 
-> **v1.0.x 保守用ライブラリ**: LabPlot の主流 UI 基盤は cross-platform な [`LabPlot.Core.Avalonia`](../LabPlot.Core.Avalonia/) です。本ライブラリは Windows 専用の WPF 系統（`GPC_Visualization` / `Spectrum_Visualization` / `LabPlot.DLS`）の保守版として残してあり、新機能は主流側に追加してください。
+> **v1.0.x 保守用ライブラリ**: Usugumori の主流 UI 基盤は cross-platform な [`LabPlot.Core.Avalonia`](../LabPlot.Core.Avalonia/) です。本ライブラリは Windows 専用の WPF 系統（`GPC_Visualization` / `Spectrum_Visualization` / `LabPlot.DLS`）の保守版として残してあり、新機能は主流側に追加してください。
 
-LabPlot の WPF アプリ（GPC / Spectrum / DLS）が共有する UI コンポーネント・スタイル・ヘルパをまとめたライブラリです。WPF 依存はここに閉じ込め、`LabPlot.Core` と組み合わせて使う前提で設計しています。Core.Avalonia 側にも同シグネチャの実装が並走しているため、ロジック層の修正を両系統に反映するときの参考実装として活用できます。
+Usugumori の WPF アプリ（GPC / Spectrum / DLS）が共有する UI コンポーネント・スタイル・ヘルパをまとめたライブラリです。WPF 依存はここに閉じ込め、`LabPlot.Core` と組み合わせて使う前提で設計しています。Core.Avalonia 側にも同シグネチャの実装が並走しているため、ロジック層の修正を両系統に反映するときの参考実装として活用できます。
 
 含まれる主なコンポーネント:
 

@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-    Launch LabPlot.Avalonia directly via its built exe (avoids 'dotnet run'
+    Launch Usugumori directly via its built exe (avoids 'dotnet run'
     parent/child process leaks).
 
 .DESCRIPTION
-    'dotnet run' spawns LabPlot.Avalonia as a child of the host dotnet
+    'dotnet run' spawns Usugumori as a child of the host dotnet
     process. On Windows, Ctrl+C and terminal close do not always reach the
     child, so the child can stay alive as an orphan and accumulate.
 
-    This script kills any existing LabPlot.Avalonia processes, builds the
+    This script kills any existing Usugumori processes, builds the
     project (unless -NoBuild is given), then launches the exe directly so
-    the process tree is exactly one process named "LabPlot.Avalonia".
+    the process tree is exactly one process named "Usugumori".
 
       - Ctrl+C terminates the app reliably.
-      - Stop-Process -Name 'LabPlot.Avalonia' can clean up leftovers.
+      - Stop-Process -Name 'Usugumori' can clean up leftovers.
       - Console.WriteLine output stays visible in the terminal.
 
     Build is invoked with -nodeReuse:false and UseSharedCompilation=false
@@ -27,7 +27,7 @@
     'Debug' (default) or 'Release'.
 
 .PARAMETER KillOnly
-    Stop existing LabPlot.Avalonia processes and exit without launching.
+    Stop existing Usugumori processes and exit without launching.
 
 .PARAMETER NoBuild
     Skip building; launch the existing exe.
@@ -55,19 +55,19 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $projectPath = Join-Path $repoRoot 'src\LabPlot.Shell.Avalonia\LabPlot.Shell.Avalonia.csproj'
-$exePath = Join-Path $repoRoot "src\LabPlot.Shell.Avalonia\bin\$Configuration\net10.0\LabPlot.Avalonia.exe"
+$exePath = Join-Path $repoRoot "src\LabPlot.Shell.Avalonia\bin\$Configuration\net10.0\Usugumori.exe"
 
-# 1. Kill any existing LabPlot.Avalonia processes (prevents pile-up).
-$existing = @(Get-Process -Name 'LabPlot.Avalonia' -ErrorAction SilentlyContinue)
+# 1. Kill any existing Usugumori processes (prevents pile-up).
+$existing = @(Get-Process -Name 'Usugumori' -ErrorAction SilentlyContinue)
 if ($existing.Count -gt 0) {
-    Write-Host "Stopping $($existing.Count) existing LabPlot.Avalonia process(es)..."
+    Write-Host "Stopping $($existing.Count) existing Usugumori process(es)..."
     $existing | Stop-Process -Force
     Start-Sleep -Milliseconds 500
 }
 
 if ($KillOnly) {
     # Also evict resident MSBuild / Roslyn servers (they linger as
-    # 'dotnet.exe' processes that Stop-Process -Name LabPlot.Avalonia
+    # 'dotnet.exe' processes that Stop-Process -Name Usugumori
     # cannot reach).
     Write-Host "Shutting down dotnet build server (MSBuild / VBCSCompiler) ..."
     & dotnet build-server shutdown | Out-Null

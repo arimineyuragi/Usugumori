@@ -4,7 +4,7 @@
              RequestedThemeVariant="Light">
 
     <!--
-      macOS のアプリメニューバー (LabPlot ▸ About / Preferences / Quit) を組む。
+      macOS のアプリメニューバー (Usugumori ▸ About / Preferences / Quit) を組む。
       NativeMenu は macOS で NSMenu に橋渡しされ、Windows / Linux では無視される。
       Quit (Cmd+Q) / Hide / Hide Others / Show All は AppKit が自動でアプリメニューに
       足してくれるので明示しない。About / Preferences だけここでぶら下げ、Click 時に
@@ -12,7 +12,7 @@
     -->
     <NativeMenu.Menu>
         <NativeMenu>
-            <NativeMenuItem Header="About LabPlot" Click="OnAbout_Click" />
+            <NativeMenuItem Header="About Usugumori" Click="OnAbout_Click" />
             <NativeMenuItem Header="Preferences..." Gesture="Cmd+OemComma" Click="OnPreferences_Click" />
         </NativeMenu>
     </NativeMenu.Menu>

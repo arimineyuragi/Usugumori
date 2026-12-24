@@ -5,7 +5,7 @@
 # Apple Silicon / Intel Mac 向けの配布用 .app バンドルを 1 コマンドで作成する。
 # dotnet publish → 内部 dylib / 実行ファイルの deep codesign → ditto zip →
 # notarytool submit --wait → stapler staple までを一括で行い、最終的に
-# dist/LabPlot-<version>-<rid>.zip を生成する。
+# dist/Usugumori-<version>-<rid>.zip を生成する。
 #
 # 前提:
 #   - Apple Developer Program 加入 ($99/yr)
@@ -32,7 +32,7 @@
 #   scripts/publish-macos.sh
 #
 # 出力:
-#   dist/LabPlot-<version>-<rid>.zip  (notarized + stapled)
+#   dist/Usugumori-<version>-<rid>.zip  (notarized + stapled)
 
 set -euo pipefail
 
@@ -58,10 +58,10 @@ require_env APPLE_APP_PASSWORD
 
 PROJECT="$REPO_ROOT/src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj"
 PUBLISH_DIR="$REPO_ROOT/src/LabPlot.Shell.Avalonia/bin/Release/net10.0/$RID/publish"
-APP_BUNDLE="$PUBLISH_DIR/LabPlot.app"
+APP_BUNDLE="$PUBLISH_DIR/Usugumori.app"
 ENTITLEMENTS="$REPO_ROOT/src/LabPlot.Shell.Avalonia/macOS/entitlements.plist"
 DIST_DIR="$REPO_ROOT/dist"
-ZIP_PATH="$DIST_DIR/LabPlot-$VERSION-$RID.zip"
+ZIP_PATH="$DIST_DIR/Usugumori-$VERSION-$RID.zip"
 
 echo "==> Settings"
 echo "    RID:       $RID"

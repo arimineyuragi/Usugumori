@@ -1,6 +1,6 @@
 # サンプルデータ
 
-LabPlot の配布物には、動作確認用のサンプルデータが同梱されています。実機データが手元に無くても、このサンプルで操作の流れを試せます。
+Usugumori の配布物には、動作確認用のサンプルデータが同梱されています。実機データが手元に無くても、このサンプルで操作の流れを試せます。
 
 ---
 
@@ -17,12 +17,12 @@ DLS モジュールには合成データのデモが同梱されています（�
 
 ## GPC サンプル
 
-PNIPAM を DMF 溶媒で測定した LabSolutions 由来の TXT エクスポート 2 件と、Chloroform / DMF 用の較正曲線 JSON 1 件です。
+PNIPAM の DMF 溶液を想定した合成データ 2 件（LabSolutions の TXT エクスポートと同じ書式）と、Chloroform / DMF 用の較正曲線 JSON 1 件です。較正曲線も合成した値なので、実際の分子量計算には使えません。
 
 | ファイル | 内容 |
 | --- | --- |
-| `demo_PNIPAM_narrow_DMF.txt` | C-PNIPAM の GPC 測定 |
-| `demo_PNIPAM_broad_DMF.txt` | S-PNIPAM の GPC 測定 |
+| `demo_PNIPAM_narrow_DMF.txt` | 分布の狭い試料（Mn 20,000、Đ 1.12） |
+| `demo_PNIPAM_broad_DMF.txt` | 分布の広い試料（Mn 45,000、Đ 1.80） |
 | `standard_curve.json` | Chloroform / DMF を含む較正曲線データ（複数溶媒・検出器を 1 ファイルにまとめた形式） |
 
 試せること:
@@ -37,21 +37,20 @@ PNIPAM を DMF 溶媒で測定した LabSolutions 由来の TXT エクスポー�
 
 ## Spectrum サンプル
 
-UV-Vis 波長スキャン、温度スキャン（ヒステリシス対）、FTIR スペクトルの 3 種類が入っています。
+UV-Vis 波長スキャン、温度スキャン（ヒステリシス対）、FTIR スペクトルの 3 種類が入っています。いずれも JASCO のテキスト出力と同じ書式の合成データで、`tools/make_demo_samples.py` で作り直せます。
 
 | ファイル | 種別 | 内容 |
 | --- | --- | --- |
-| `demo_uvvis_scan.txt` | UV-Vis 波長スキャン | フェニルアセチレン誘導体の UV-Vis スペクトル（200〜800 nm） |
-| `2_heating.txt` | UV-Vis 温度スキャン | 加熱方向の測定 |
-| `2_cooling.txt` | UV-Vis 温度スキャン | 冷却方向の測定（heating と対で読むとヒステリシスを観察できる） |
-| `demo_ftir_polymer.csv` | FTIR | 共役系ポリマーの FTIR スペクトル |
-| `demo_ftir_before.csv` | FTIR | 反応前のサンプル |
-| `demo_ftir_after.csv` | FTIR | 反応後のサンプル（before と対で反応前後の比較ができる） |
+| `demo_uvvis_scan.txt` | UV-Vis 波長スキャン | 3 本の吸収帯をもつスペクトル（200〜800 nm） |
+| `demo_heating.txt` | UV-Vis 温度スキャン | LCST 型の濁度曲線（加熱方向、転移の中点 32.6 °C） |
+| `demo_cooling.txt` | UV-Vis 温度スキャン | 同じ試料の冷却方向（中点 31.2 °C。heating と対で読むとヒステリシスを観察できる） |
+| `demo_ftir_before.csv` | FTIR | 水酸基をもつ高分子（エステル化前） |
+| `demo_ftir_after.csv` | FTIR | エステル化後（before と対で反応前後の比較ができる） |
 
 試せること:
 
 - UV-Vis 波長スキャン: λmax 自動検出
-- 温度スキャン: `2_heating.txt` と `2_cooling.txt` を同時に開いて Tc（曇点温度）推定とヒステリシス可視化
+- 温度スキャン: `demo_heating.txt` と `demo_cooling.txt` を同時に開いて Tc（曇点温度）推定とヒステリシス可視化
 - FTIR: ピーク自動検出、手入力ピーク帰属
 - Beer-Lambert 検量線は濃度違いの UV-Vis 測定が複数必要なため、同梱サンプルだけでは完走できません（操作手順は Spectrum モジュールのページを参照）
 

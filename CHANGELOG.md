@@ -1,7 +1,7 @@
 # Changelog
 
-All notable changes to LabPlot are tracked in this file. The mainline
-distribution is the Avalonia portal (`LabPlot.Avalonia`); the WPF portal
+All notable changes to Usugumori are tracked in this file. The mainline
+distribution is the Avalonia portal (`Usugumori`); the WPF portal
 (`LabPlot.exe`) is maintained on the v1.0.x line and is not updated here.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
@@ -17,6 +17,17 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
   ピーク検出、範囲積分（面積比）、化学シフト基準合わせ（TMS を 0 ppm へ）、
   正規化 / 縦オフセット、PNG / SVG / CSV 出力、セッション保存（`.nmrjson`）に対応。
   Portal から Ctrl/Cmd + 5 で起動。
+
+### Changed
+
+- アプリの名前を Usugumori に変更。実行ファイルと配布 zip の名前も変わる。設定と
+  履歴の保存先は `LabPlot` フォルダのままで、これまでの設定を引き継ぐ。
+- GPC / UV-Vis / FTIR の同梱サンプルを合成データに変更 (`tools/make_demo_samples.py`)。
+
+### Fixed
+
+- IR ピークのラベルで `cm⁻¹` の上付きマイナスが欠けるのを修正。
+- GPC / UV-Vis / FTIR / Viewer のサンプルが配布物に入っていなかったのを修正。
 
 ## [1.4.1] - 2026-07-02
 

@@ -4,29 +4,29 @@
   macOS app bundle 用 Info.plist テンプレート。
 
   dotnet publish -r osx-arm64 後、LabPlot.Shell.Avalonia.csproj の
-  MacOSAppBundle target がこの plist を LabPlot.app/Contents/Info.plist
+  MacOSAppBundle target がこの plist を Usugumori.app/Contents/Info.plist
   にコピーし、CFBundleVersion / CFBundleShortVersionString のバージョン
   プレースホルダを $(Version) プロパティで sed 置換する。
   プレースホルダは「先頭末尾アンダースコア 2 文字 + VERSION」の形を
   使っているので、ここでは手動編集しない (実体は下の string 要素を参照)。
 
-  CFBundleExecutable は AssemblyName (LabPlot.Avalonia) と一致させる。
+  CFBundleExecutable は AssemblyName (Usugumori) と一致させる。
   CFBundleIconFile は Assets/app-icon.icns のファイル名 (拡張子なし)。
 -->
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>LabPlot</string>
+    <string>Usugumori</string>
     <key>CFBundleDisplayName</key>
-    <string>LabPlot</string>
+    <string>Usugumori</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.arimineyuragi.labplot</string>
+    <string>io.github.arimineyuragi.usugumori</string>
     <key>CFBundleVersion</key>
     <string>__VERSION__</string>
     <key>CFBundleShortVersionString</key>
     <string>__VERSION__</string>
     <key>CFBundleExecutable</key>
-    <string>LabPlot.Avalonia</string>
+    <string>Usugumori</string>
     <key>CFBundleIconFile</key>
     <string>app-icon</string>
     <key>CFBundlePackageType</key>

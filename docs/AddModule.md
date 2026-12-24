@@ -1,6 +1,6 @@
 # 新モジュール追加 scaffold 手順
 
-LabPlot に新しい分析モジュール（例: NMR / Raman / TGA など）を追加するときの定型作業
+Usugumori に新しい分析モジュール（例: NMR / Raman / TGA など）を追加するときの定型作業
 チェックリスト。v1.3.5 時点での Avalonia 主流系統 (`LabPlot.Shell.Avalonia` から
 3 モジュール = GPC / Spectrum / DLS を起動する構造) を前提とする。
 
@@ -29,8 +29,8 @@ WPF 版 (`LabPlot.Shell` / 各 WPF モジュール) は v1.0.x 保守ライン�
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>LabPlot.<Module>.Avalonia</RootNamespace>
-    <AssemblyName>LabPlot.<Module>.Avalonia</AssemblyName>
+    <RootNamespace>Usugumori.<Module>.Avalonia</RootNamespace>
+    <AssemblyName>Usugumori.<Module>.Avalonia</AssemblyName>
     <Version>1.3.5</Version>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
@@ -60,7 +60,7 @@ DataGrid を使う場合は `Avalonia.Controls.DataGrid` 11.3.13 を、xlsx を�
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:LabPlot.Core.Avalonia.Controls"
-        x:Class="LabPlot.<Module>.Avalonia.MainWindow"
+        x:Class="Usugumori.<Module>.Avalonia.MainWindow"
         Title="<Module> Analyzer"
         Icon="avares://LabPlot.Core.Avalonia/Assets/app-icon.png"
         Height="860" MinHeight="660" Width="1280" MinWidth="960"

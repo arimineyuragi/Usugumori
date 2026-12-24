@@ -20,7 +20,7 @@ public sealed class DlsAnalysisSession : AnalysisSession
 {
     public DlsAnalysisSession()
     {
-        GeneratorName = "LabPlot DLS";
+        GeneratorName = "Usugumori DLS";
     }
 
     public string WorkbookPath { get; set; } = string.Empty;

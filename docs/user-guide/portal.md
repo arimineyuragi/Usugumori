@@ -1,8 +1,8 @@
 # ポータルの使い方
 
-LabPlot の配布物に同梱されている `LabPlot.Avalonia(.exe)` は、3 つの解析モジュール（GPC / Spectrum / DLS）と汎用データビューア（Data Viewer）を 1 本にまとめたポータル（ランチャー）です。各モジュールはクラスライブラリとしてポータルに組み込まれているので、配布物の中に「単独で起動できる exe」は他にありません。
+Usugumori の配布物に同梱されている `Usugumori(.exe)` は、3 つの解析モジュール（GPC / Spectrum / DLS）と汎用データビューア（Data Viewer）を 1 本にまとめたポータル（ランチャー）です。各モジュールはクラスライブラリとしてポータルに組み込まれているので、配布物の中に「単独で起動できる exe」は他にありません。
 
-> 対象: LabPlot v1.4.1（Avalonia 主流版）
+> 対象: Usugumori v1.4.1（Avalonia 主流版）
 
 ---
 
@@ -15,7 +15,7 @@ LabPlot の配布物に同梱されている `LabPlot.Avalonia(.exe)` は、3 �
 3. 同じモジュールが二重に起動しないようにする
 4. 例外が発生したらログに書き出す
 
-これらは `LabPlot.Avalonia(.exe)` 1 本がすべて担当します。
+これらは `Usugumori(.exe)` 1 本がすべて担当します。
 
 ---
 
@@ -83,7 +83,7 @@ UV-Vis や DLS、Viewer も同じ挙動です。複数のモジュールを同�
 - 操作の流れ（どのモジュールで、どのファイルを開いて、どのボタンを押したか）
 - 期待した挙動と、実際の挙動の差
 - OS とそのバージョン（Windows 11 / macOS 14.2 など）
-- LabPlot のバージョン（GitHub Releases から取得した zip の名前で OK）
+- Usugumori のバージョン（GitHub Releases から取得した zip の名前で OK）
 
 GitHub の Issues に投稿する場合のテンプレートは [トラブルシューティング](./troubleshooting.md) の最後のセクションにまとめてあります。
 

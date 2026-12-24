@@ -2,7 +2,7 @@
 
 UV-Vis 波長スキャン・温度スキャン・FTIR スペクトルの可視化と解析を行うモジュールです。JASCO Spectra Manager の TXT / CSV エクスポートを読み込み、ScottPlot による即時プレビュー、ピーク検出、領域積分、Beer-Lambert 検量線、Tc（曇点温度）推定までを 1 つのウィンドウから扱えます。
 
-> 対象: LabPlot v1.4.1（Avalonia 主流版）
+> 対象: Usugumori v1.4.1（Avalonia 主流版）
 
 ---
 
@@ -101,7 +101,7 @@ UV-Vis 用です。最小吸光度・窓幅・上位 N 個の条件で λmax 候
 - **2 次微分極大法**: 同じく 2 次微分の極大点。
 - **Boltzmann sigmoid fit**: 4 パラメータの Levenberg–Marquardt フィットで Tc・k・R² を返します。フィットカーブとパラメータの表示も切替可能です。
 
-冷却・加熱を対にして読み込むとヒステリシスも観察できます。同梱サンプルの `2_heating.txt` / `2_cooling.txt` で試せます。
+冷却・加熱を対にして読み込むとヒステリシスも観察できます。同梱サンプルの `demo_heating.txt` / `demo_cooling.txt` で試せます。
 
 ![heating / cooling を重ね描きして Tc とヒステリシス幅が表示された状態](images/spectrum/15-temperature-hysteresis.png)
 

@@ -13,9 +13,9 @@
 #                     直近の vX.Y.Z タグから推定する。それも失敗したら abort。
 #
 # 出力:
-#   dist/LabPlot-v<version>-win-x64.zip
-#   dist/LabPlot-v<version>-osx-arm64.zip
-#   dist/LabPlot-v<version>-linux-x64.zip
+#   dist/Usugumori-v<version>-win-x64.zip
+#   dist/Usugumori-v<version>-osx-arm64.zip
+#   dist/Usugumori-v<version>-linux-x64.zip
 #
 # 使い方:
 #   LABPLOT_VERSION=1.3.3 scripts/publish-all-platforms.sh
@@ -46,7 +46,7 @@ echo ""
 
 publish_rid() {
   local rid="$1"
-  local zip_name="LabPlot-v$VERSION-$rid.zip"
+  local zip_name="Usugumori-v$VERSION-$rid.zip"
   local zip_path="$DIST_DIR/$zip_name"
   local publish_dir="$REPO_ROOT/src/LabPlot.Shell.Avalonia/bin/Release/net10.0/$rid/publish"
 
@@ -64,7 +64,7 @@ publish_rid() {
     # macOS RID は MSBuild の MacOSAppBundle target が .app バンドルを組むので、
     # そのバンドルだけを zip 化する。ditto があれば優先 (拡張属性 / シンボリックリンクを
     # 落とさない macOS 純正)、無ければ zip コマンドで .app ディレクトリ全体を固める。
-    local app_bundle="$publish_dir/LabPlot.app"
+    local app_bundle="$publish_dir/Usugumori.app"
     if [ ! -d "$app_bundle" ]; then
       echo "ERROR: $app_bundle not produced by dotnet publish" >&2
       exit 1
@@ -72,7 +72,7 @@ publish_rid() {
     if command -v ditto > /dev/null 2>&1; then
       ditto -c -k --keepParent "$app_bundle" "$zip_path"
     else
-      (cd "$publish_dir" && zip -r -q "$zip_path" LabPlot.app)
+      (cd "$publish_dir" && zip -r -q "$zip_path" Usugumori.app)
     fi
   else
     # Win / Linux は publish ディレクトリの中身をそのまま zip
@@ -88,4 +88,4 @@ publish_rid "linux-x64"
 
 echo ""
 echo "✓ All 3 platforms published"
-ls -lh "$DIST_DIR"/LabPlot-v"$VERSION"-*.zip
+ls -lh "$DIST_DIR"/Usugumori-v"$VERSION"-*.zip

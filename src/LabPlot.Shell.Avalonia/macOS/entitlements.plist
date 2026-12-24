@@ -3,7 +3,7 @@
 <!--
   Developer ID 配布用 entitlements。Hardened Runtime + Notarization を有効にすると
   .NET (CoreCLR) の JIT がそのままでは "killed: 9" で落ちるため、以下 3 つを
-  明示的に許可する。dotnet publish が出力する LabPlot.Avalonia 実行ファイルと
+  明示的に許可する。dotnet publish が出力する Usugumori 実行ファイルと
   内部 dylib に対し、scripts/publish-macos.sh から codesign --entitlements で適用する。
 
   - allow-jit:                          JIT で生成したコードを実行可能ページに置く

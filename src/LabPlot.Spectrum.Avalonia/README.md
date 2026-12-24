@@ -2,7 +2,7 @@
 
 > **利用者向け操作手順は [`docs/user-guide/spectrum.md`](../../docs/user-guide/spectrum.md) を参照してください。** 本書は開発者向けの差分メモです。
 
-UV-Vis 波長スキャン・温度スキャン・FTIR スペクトルの可視化と解析を行う **主流系統** モジュールです。Windows / macOS / Linux 共通で動作し、ポータル `LabPlot.Avalonia` のカード「UV-Vis」から起動されます。
+UV-Vis 波長スキャン・温度スキャン・FTIR スペクトルの可視化と解析を行う **主流系統** モジュールです。Windows / macOS / Linux 共通で動作し、ポータル `Usugumori` のカード「UV-Vis」から起動されます。
 
 > 保守用の WPF 系統には [`src/LabPlot.Spectrum`](../LabPlot.Spectrum/) があり、新機能・バグ修正は本モジュールを優先して受けます。機能仕様は基本的に WPF 版と同等で、UI 操作と機能の詳細は WPF 側 README を参考にできます。
 
@@ -39,7 +39,7 @@ UI レベルの差分は `LabPlot.Core.Avalonia` の README に集約してあ�
 dotnet build src/LabPlot.Spectrum.Avalonia/LabPlot.Spectrum.Avalonia.csproj
 ```
 
-このモジュールは LabPlot ポータル（`LabPlot.Shell.Avalonia`）から起動するクラスライブラリです。`LabPlot.Spectrum.Avalonia.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell.Avalonia` をスタートアップに指定し、ポータルのカードから UV-Vis を起動してください。
+このモジュールは Usugumori ポータル（`LabPlot.Shell.Avalonia`）から起動するクラスライブラリです。`LabPlot.Spectrum.Avalonia.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell.Avalonia` をスタートアップに指定し、ポータルのカードから UV-Vis を起動してください。
 
 配布: 主流配布の publish 手順は [`../LabPlot.Shell.Avalonia/README.md`](../LabPlot.Shell.Avalonia/README.md) を参照。
 

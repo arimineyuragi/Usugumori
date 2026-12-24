@@ -1,6 +1,6 @@
 # LabPlot.Core.Avalonia
 
-LabPlot の **主流系統** UI 基盤ライブラリです。Avalonia 11.3.x と ScottPlot.Avalonia 5.1.x の上に、3 アプリ（GPC / Spectrum / DLS）が共有する UserControl・スタイル・ヘルパを集約しています。`net10.0` ターゲットなので Windows / macOS / Linux で同一バイナリが動きます。
+Usugumori の **主流系統** UI 基盤ライブラリです。Avalonia 11.3.x と ScottPlot.Avalonia 5.1.x の上に、3 アプリ（GPC / Spectrum / DLS）が共有する UserControl・スタイル・ヘルパを集約しています。`net10.0` ターゲットなので Windows / macOS / Linux で同一バイナリが動きます。
 
 > 保守用の WPF 系統には [`LabPlot.Core.Wpf`](../LabPlot.Core.Wpf/) があり、API は本ライブラリと同シグネチャを維持しています。新機能の追加先は本ライブラリです。
 

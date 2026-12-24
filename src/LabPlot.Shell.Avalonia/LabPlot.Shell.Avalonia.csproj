@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>LabPlot.Shell.Avalonia</RootNamespace>
-    <AssemblyName>LabPlot.Avalonia</AssemblyName>
+    <AssemblyName>Usugumori</AssemblyName>
     <Version>1.4.1</Version>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -39,16 +39,16 @@
   </ItemGroup>
 
   <!-- macOS .app バンドル化。dotnet publish -r osx-arm64 の Publish ターゲット完了後に
-       LabPlot.app/Contents/{MacOS, Resources, Info.plist} を組み立てて Finder から
+       Usugumori.app/Contents/{MacOS, Resources, Info.plist} を組み立てて Finder から
        ダブルクリック起動 / Dock アイコン表示できるようにする。osx-arm64 RID のときだけ
        走るので、Windows / Linux 向け publish には影響しない。
 
        手順:
-         1. publish 出力ディレクトリに LabPlot.app/Contents/{MacOS,Resources} を作成
+         1. publish 出力ディレクトリに Usugumori.app/Contents/{MacOS,Resources} を作成
          2. macOS/Info.plist の __VERSION__ プレースホルダを $(Version) で置換しコピー
          3. Assets/app-icon.icns を Resources/ にコピー (Info.plist の CFBundleIconFile が参照)
-         4. publish された全ファイル (LabPlot.Avalonia 実行ファイル + native libs) を
-            Contents/MacOS/ に移動。LabPlot.app 自身は除外して再帰移動を防ぐ -->
+         4. publish された全ファイル (Usugumori 実行ファイル + native libs) を
+            Contents/MacOS/ に移動。Usugumori.app 自身は除外して再帰移動を防ぐ -->
   <ItemGroup>
     <None Include="Assets\app-icon.icns" />
     <None Include="macOS\Info.plist" />
@@ -58,7 +58,7 @@
           AfterTargets="Publish"
           Condition="'$(RuntimeIdentifier)' == 'osx-arm64' Or '$(RuntimeIdentifier)' == 'osx-x64'">
     <PropertyGroup>
-      <AppBundleRoot>$(PublishDir)LabPlot.app</AppBundleRoot>
+      <AppBundleRoot>$(PublishDir)Usugumori.app</AppBundleRoot>
       <ContentsDir>$(AppBundleRoot)/Contents</ContentsDir>
     </PropertyGroup>
 
@@ -72,9 +72,9 @@
 
     <!-- $(PublishDir)**\* で再帰的に全ファイル (samples/demo.xlsx などサブディレクトリも) を
          取得し、%(RecursiveDir) で Contents/MacOS/ 配下に同じ構造で移動する。
-         LabPlot.app 自身は除外して再帰移動を防ぐ。 -->
+         Usugumori.app 自身は除外して再帰移動を防ぐ。 -->
     <ItemGroup>
-      <_AppBundlePayload Include="$(PublishDir)**\*" Exclude="$(PublishDir)LabPlot.app/**" />
+      <_AppBundlePayload Include="$(PublishDir)**\*" Exclude="$(PublishDir)Usugumori.app/**" />
     </ItemGroup>
     <Move SourceFiles="@(_AppBundlePayload)"
           DestinationFiles="@(_AppBundlePayload->'$(ContentsDir)/MacOS/%(RecursiveDir)%(Filename)%(Extension)')" />

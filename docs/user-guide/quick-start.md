@@ -1,14 +1,14 @@
 # クイックスタート（5 分でグラフを 1 枚作る）
 
-このページでは、同梱サンプルを使って LabPlot で初めてグラフを 1 枚出すまでの手順を案内します。所要時間は 5 分程度です。GPC モジュールを例にしますが、流れは Spectrum / DLS でも同じです。
+このページでは、同梱サンプルを使って Usugumori で初めてグラフを 1 枚出すまでの手順を案内します。所要時間は 5 分程度です。GPC モジュールを例にしますが、流れは Spectrum / DLS でも同じです。
 
-事前に [インストール](./installation.md) を済ませて、`LabPlot.Avalonia(.exe)` が起動できる状態にしておいてください。
+事前に [インストール](./installation.md) を済ませて、`Usugumori(.exe)` が起動できる状態にしておいてください。
 
 ---
 
 ## ゴール
 
-- 同梱サンプル（PNIPAM の GPC 測定データ）を LabPlot で開く
+- 同梱サンプル（PNIPAM を想定した GPC の合成データ）を Usugumori で開く
 - クロマトグラムが表示されることを確認する
 - PNG として保存する
 
@@ -16,7 +16,7 @@
 
 ## 1. ポータルを起動する
 
-`LabPlot.Avalonia(.exe)` をダブルクリックすると、カード型のランチャーが開きます。
+`Usugumori(.exe)` をダブルクリックすると、カード型のランチャーが開きます。
 
 ![ポータルのカード型ランチャー画面](images/portal/00-launcher.png)
 
@@ -38,7 +38,7 @@
 samples/demo_PNIPAM_narrow_DMF.txt
 ```
 
-これは Shimadzu LabSolutions が出力した、市販の PNIPAM（poly(N-isopropylacrylamide)）を DMF 溶媒で測定した GPC データです。
+これは PNIPAM（poly(N-isopropylacrylamide)）の DMF 溶液を想定した合成データで、Shimadzu LabSolutions のテキスト出力と同じ書式になっています。
 
 読み込みに成功すると、グラフエリアにクロマトグラム（保持時間 vs シグナル）が描かれます。
 

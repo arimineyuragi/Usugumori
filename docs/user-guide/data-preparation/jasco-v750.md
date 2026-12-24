@@ -1,13 +1,13 @@
 # JASCO V-750 のデータ準備（Spectrum 用）
 
-JASCO V-750 系（UV-Vis）および JASCO の FTIR 装置で取得したデータを LabPlot の [Spectrum モジュール](../spectrum.md) で開くためのガイドです。
+JASCO V-750 系（UV-Vis）および JASCO の FTIR 装置で取得したデータを Usugumori の [Spectrum モジュール](../spectrum.md) で開くためのガイドです。
 
 > 対象モジュール: [Spectrum](../spectrum.md)
 > 対象装置: JASCO V-750 系 UV-Vis、JASCO FTIR（Spectra Manager 経由）
 
 ---
 
-## LabPlot 側が期待するファイル形式
+## Usugumori 側が期待するファイル形式
 
 Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポートを自動判定で読み込みます。Shift-JIS（CP932）でも UTF-8 でも、タブ区切りでもカンマ区切りでも構いません。区切り文字は行ごとに自動判定されます。
 
@@ -18,8 +18,8 @@ Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポー�
 参考になる同梱サンプル:
 
 - UV-Vis 波長スキャン: `samples/demo_uvvis_scan.txt`
-- UV-Vis 温度スキャン（heating / cooling 対）: `samples/2_heating.txt`、`samples/2_cooling.txt`
-- FTIR: `samples/demo_ftir_polymer.csv`、`samples/demo_ftir_before.csv`、`samples/demo_ftir_after.csv`
+- UV-Vis 温度スキャン（heating / cooling 対）: `samples/demo_heating.txt`、`samples/demo_cooling.txt`
+- FTIR: `samples/demo_ftir_before.csv`、`samples/demo_ftir_after.csv`
 
 ---
 
@@ -33,7 +33,7 @@ Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポー�
 > - UV-Vis 温度スキャンの TXT エクスポート（heating / cooling を別ファイルとして対で出す）
 > - FTIR スペクトルの TXT / CSV エクスポート
 >
-> 暫定的には、Spectra Manager の標準的なテキストエクスポート機能を使えば LabPlot で読み込める形式が出力されるはずです。出力時に `[測定情報]` / `[付属品情報]` を含める設定にしておくと、グラフ内にメタデータを表示できます。
+> 暫定的には、Spectra Manager の標準的なテキストエクスポート機能を使えば Usugumori で読み込める形式が出力されるはずです。出力時に `[測定情報]` / `[付属品情報]` を含める設定にしておくと、グラフ内にメタデータを表示できます。
 
 ---
 
@@ -46,13 +46,13 @@ Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポー�
 
 **UV-Vis 温度スキャン**
 
-- 温度スキャンの `DATA TYPE` 行から温度方向（加熱 / 冷却）を判別します。同じサンプルを加熱と冷却で取った場合は、別ファイルとして 2 つエクスポートしてから LabPlot 側で同時に読み込んでください。ヒステリシスの可視化は heating / cooling を対にすることで自動的にできます。
+- 温度スキャンの `DATA TYPE` 行から温度方向（加熱 / 冷却）を判別します。同じサンプルを加熱と冷却で取った場合は、別ファイルとして 2 つエクスポートしてから Usugumori 側で同時に読み込んでください。ヒステリシスの可視化は heating / cooling を対にすることで自動的にできます。
 - ファイル名に `heating` / `cooling` のようなキーワードを含めておくと、解析時に取り違えにくくなります（同梱サンプルがその形式です）。
 
 **FTIR**
 
-- FTIR の TXT は Shift-JIS で出力されることが多く、`[測定情報]` / `[付属品情報]` のセクション名も日本語のまま入っています。LabPlot 側はこの構造を前提に解釈します。
-- 測定範囲（4000–400 cm⁻¹ など）と、X 軸の方向（高波数→低波数のままか、反転するか）の確認をしてください。LabPlot は FTIR の慣例に従って高波数を左にする向きで自動描画します。
+- FTIR の TXT は Shift-JIS で出力されることが多く、`[測定情報]` / `[付属品情報]` のセクション名も日本語のまま入っています。Usugumori 側はこの構造を前提に解釈します。
+- 測定範囲（4000–400 cm⁻¹ など）と、X 軸の方向（高波数→低波数のままか、反転するか）の確認をしてください。Usugumori は FTIR の慣例に従って高波数を左にする向きで自動描画します。
 
 ---
 
@@ -60,7 +60,7 @@ Spectrum モジュールは JASCO Spectra Manager の TXT / CSV エクスポー�
 
 **文字化けする / `[測定情報]` 行で読み込みが止まる**
 
-- Spectra Manager から出力した TXT を Excel で開いて上書き保存すると、Shift-JIS が UTF-8 に変換されたり、改行コードが変わったりして読み込めなくなることがあります。LabPlot で開く前に、装置から出力したオリジナルファイルを使ってください。
+- Spectra Manager から出力した TXT を Excel で開いて上書き保存すると、Shift-JIS が UTF-8 に変換されたり、改行コードが変わったりして読み込めなくなることがあります。Usugumori で開く前に、装置から出力したオリジナルファイルを使ってください。
 
 **`DATA TYPE` を認識せず、別のモードで開かれる**
 

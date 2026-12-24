@@ -411,7 +411,7 @@ public partial class PortalWindow : Window
     {
         var dialog = new Window
         {
-            Title = $"LabPlot — {moduleName}",
+            Title = $"Usugumori — {moduleName}",
             Width = 360,
             Height = 180,
             CanResize = false,

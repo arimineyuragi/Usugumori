@@ -23,7 +23,7 @@ dotnet run --project tools/DlsSampleGenerator -- C:\tmp\demo.xlsx
 
 ## なぜ生成ツールにしているか
 
-Zetasizer の生実測データはサンプル提供元の IP に当たることが多く、リポジトリに直接 commit しづらい。合成データなら測定条件と物理が完全に再現可能なので、利用者がデモ xlsx を見て LabPlot のキュムラント解析と Stokes–Einstein 計算が `d_h ≈ 10 nm` を取り戻せることを目視で確認できる。
+Zetasizer の生実測データはサンプル提供元の IP に当たることが多く、リポジトリに直接 commit しづらい。合成データなら測定条件と物理が完全に再現可能なので、利用者がデモ xlsx を見て Usugumori のキュムラント解析と Stokes–Einstein 計算が `d_h ≈ 10 nm` を取り戻せることを目視で確認できる。
 
 このツールは `LabPlot.slnx` に登録していない（publish に乗せない）。サンプルを更新したいときだけ手元で `dotnet run` して、生成された xlsx を commit する運用。
 
@@ -35,4 +35,4 @@ Zetasizer の生実測データはサンプル提供元の IP に当たること
 - 自己相関関数: g₂(τ) − 1 = β |Σ_k w_k exp(−Γ_k τ + (μ₂_k / 2) τ²)|² + noise
 - 粒径分布: 各母集団を lognormal(d_h_k, σ_k) で表現、σ² = ln(1 + PdI)。Number → Volume → Intensity は Rayleigh 領域の d³ / d⁶ スケーリングで変換
 
-`DlsAnalyzer.Core.StokesEinstein` と完全に同じ式を使っているので、生成された xlsx を LabPlot に読み込ませると、レシピで指定した d_h が数 % 以内で取り戻る。
+`DlsAnalyzer.Core.StokesEinstein` と完全に同じ式を使っているので、生成された xlsx を Usugumori に読み込ませると、レシピで指定した d_h が数 % 以内で取り戻る。

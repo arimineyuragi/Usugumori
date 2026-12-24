@@ -23,7 +23,7 @@ public abstract class AnalysisSession
 
     public DateTimeOffset SavedAt { get; set; } = DateTimeOffset.Now;
 
-    public string GeneratorName { get; set; } = "LabPlot";
+    public string GeneratorName { get; set; } = "Usugumori";
 
     public bool Overlay { get; set; }
 

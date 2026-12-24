@@ -983,7 +983,7 @@ public partial class MainWindow : Window, IDlsAnalysisHost, IPortalFileOpener
         return new AnalysisExport
         {
             Entries = entries,
-            GeneratorName = "LabPlot DLS",
+            GeneratorName = "Usugumori DLS",
         };
     }
 

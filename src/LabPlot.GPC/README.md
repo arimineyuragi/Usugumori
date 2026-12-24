@@ -17,7 +17,7 @@ GPC（ゲル浸透クロマトグラフィー）の測定データを読み込�
 
 ## 1. インストール
 
-研究室で配布された **LabPlot ポータル** (`LabPlot.exe`、自己完結型ビルド) を任意のフォルダに置いて、ダブルクリックで起動します。表示されるカード型ランチャーから「GPC」を選択するとこのアプリが立ち上がります。.NET ランタイムの別途インストールは不要です。
+研究室で配布された **Usugumori ポータル** (`LabPlot.exe`、自己完結型ビルド) を任意のフォルダに置いて、ダブルクリックで起動します。表示されるカード型ランチャーから「GPC」を選択するとこのアプリが立ち上がります。.NET ランタイムの別途インストールは不要です。
 
 > 同じフォルダ内の `samples/` には、動作確認用の LabSolutions TXT 2 ファイルと、Chloroform / DMF の較正曲線サンプル `standard_curve.json` が同梱されています。
 
@@ -127,7 +127,7 @@ dotnet build GPC_Visualization.slnx
 dotnet test GpcAnalyzer.Tests/GpcAnalyzer.Tests.csproj
 ```
 
-このアプリは LabPlot ポータルから起動するクラスライブラリとして組み込まれています。`GPC_Visualization.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell` をスタートアップに指定し、ポータルのカードから GPC を起動してください。
+このアプリは Usugumori ポータルから起動するクラスライブラリとして組み込まれています。`GPC_Visualization.csproj` は `WinExe` ではなく library 出力なので、`dotnet run` で直接起動はできません。デバッグ実行する場合は `LabPlot.slnx`（リポジトリ直下）から `LabPlot.Shell` をスタートアップに指定し、ポータルのカードから GPC を起動してください。
 
 配布用の単一 exe を作成（リポジトリ直下から実行）:
 

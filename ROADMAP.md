@@ -1,6 +1,6 @@
-# LabPlot Roadmap
+# Usugumori Roadmap
 
-LabPlot 全体の今後の機能追加・拡張計画をまとめたメモです。優先度や着手時期は流動的で、必要が具体化したものから順次着手する方針です。
+Usugumori 全体の今後の機能追加・拡張計画をまとめたメモです。優先度や着手時期は流動的で、必要が具体化したものから順次着手する方針です。
 
 最終更新: 2026-05-28（**v1.3.5 で 3 モジュール横断の UI usability 一貫性整備と共通基盤のトークン化、Portal の workflow 起点化を完了**。PR A: Ctrl/Cmd + L の意味衝突解消、DLS 選択帯ハイライト、エラー時の既存グラフ温存、履歴クリア Confirm 統一、ConfirmDialog の Theme 適用化。PR B: CommonTokens.axaml 独立化、Window 背景 / アクセント色を DynamicResource 経由で 11 箇所に展開、`docs/AddModule.md` で新モジュール追加 scaffold 手順を文書化。PR C: Portal に Esc close / カードごとのファイル drop / 最近開いたファイル一覧の 3 つを追加し、「カードクリックで起動するだけ」だった Portal を実際のファイル workflow の起点として使えるよう拡張。drop ターゲットは Window 全体ではなく各モジュールカードで、`.txt` / `.csv` のように複数モジュール対応の拡張子で振り分けが曖昧になる問題を避ける設計。`IPortalFileOpener` インターフェース経由で 3 MainWindow が Portal から open される一本道を整備。**v1.3.4 で 3 モジュール横断のパフォーマンス改善 sweep**。GPC で確立した 3 パターン (パーサ data-row allocation 削減、複数ファイル並列読み込み、`Plot.Clear` → plottable pool 管理) を Spectrum / DLS にもそれぞれの構造に合わせて展開、BenchmarkDotNet 0.14.0 ベースのベンチマーク基盤を 3 モジュール全部に揃え v1.3.x の baseline を固定。あわせて `PortalWindow` (固定 540×620 / `CanResize=False`) が最大化ボタン経由で declared サイズを失い「最大化が戻らない」状態に陥る回帰を修正。直前 v1.3.3 で macOS UX 細部と CI 自動化、v1.3.2 で macOS first-class (.app バンドル + codesign + notarytool パイプライン)、v1.3.1 で DLS 溶媒プリセット / Window 状態永続化 / 不正入力 toast、v1.3.0 で DLS AnalysisWindow 4 タブ化 + 横断 UI polish を完了済み）
 

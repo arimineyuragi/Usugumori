@@ -1,6 +1,6 @@
-# LabPlot リリース前 smoke test 手順
+# Usugumori リリース前 smoke test 手順
 
-Avalonia 主流の `LabPlot.Avalonia` を Windows / macOS / Linux にリリースする前
+Avalonia 主流の `Usugumori` を Windows / macOS / Linux にリリースする前
 に、`build` / `dotnet test` では検出できない「Window 描画 / OS 連携 / 実データ
 ロード」をひととおり通すためのチェックリスト。装置別チェックは
 [`user-guide/`](user-guide/) の各モジュール手順を補完する位置付け。
@@ -18,7 +18,7 @@ dotnet run --project src\LabPlot.Shell.Avalonia\LabPlot.Shell.Avalonia.csproj
 
 ### Windows (Release single-file)
 
-`bin\Release\net10.0\win-x64\publish\LabPlot.Avalonia.exe` をダブルクリック。
+`bin\Release\net10.0\win-x64\publish\Usugumori.exe` をダブルクリック。
 
 ### macOS (Debug)
 
@@ -29,16 +29,16 @@ dotnet run --project src/LabPlot.Shell.Avalonia/LabPlot.Shell.Avalonia.csproj
 
 ### macOS (Release `.app` バンドル)
 
-`bin/Release/net10.0/osx-arm64/publish/LabPlot.app` を Finder から起動。
-未署名配布 zip の場合は初回 `xattr -dr com.apple.quarantine /path/to/LabPlot.app`
+`bin/Release/net10.0/osx-arm64/publish/Usugumori.app` を Finder から起動。
+未署名配布 zip の場合は初回 `xattr -dr com.apple.quarantine /path/to/Usugumori.app`
 が必要。詳細は [`macOS_開発環境構築.md`](macOS_開発環境構築.md) §7 を参照。
 
 ### Linux (Release single-file)
 
 ```bash
 cd <repo>/bin/Release/net10.0/linux-x64/publish
-chmod +x LabPlot.Avalonia
-./LabPlot.Avalonia
+chmod +x Usugumori
+./Usugumori
 ```
 
 WSL2 + WSLg なら追加設定不要。日本語フォントは `apt install fonts-noto-cjk` を
@@ -189,15 +189,15 @@ WSL2 + WSLg なら追加設定不要。日本語フォントは `apt install fon
 ## OS 特有の確認
 
 ### Windows
-- [ ] タスクバーに LabPlot アイコンが出る
+- [ ] タスクバーに Usugumori アイコンが出る
 - [ ] WindowChrome の最小化 / 最大化 / 閉じるが正常
 - [ ] `%LocalAppData%\LabPlot\Logs\shell-error.log` にエラー時のログが出る
 
 ### macOS
-- [ ] Dock に LabPlot アイコンが出る (`dotnet run` 経路は
+- [ ] Dock に Usugumori アイコンが出る (`dotnet run` 経路は
       `MacAppIcon.TrySetDockIcon` 経由、`.app` バンドル経路は `Info.plist` +
       `.icns` 経由)
-- [ ] メニューバーに「LabPlot ▸ About / Preferences (Cmd+,) / Hide / Quit
+- [ ] メニューバーに「Usugumori ▸ About / Preferences (Cmd+,) / Hide / Quit
       (Cmd+Q)」が出る (`<NativeMenu.Menu>`)
 - [ ] About ダイアログにバージョン番号 (v1.3.x) が表示される
 - [ ] Cmd+O / Cmd+S / Cmd+Shift+S / Cmd+R / Cmd+G などが動く
