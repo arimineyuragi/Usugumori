@@ -28,9 +28,9 @@ namespace LabPlot.Tools.Screenshots;
 internal static class SpectrumScenarios
 {
     private const string UvVisSample = "demo_uvvis_scan.txt";
-    private const string HeatingSample = "2_heating.txt";
-    private const string CoolingSample = "2_cooling.txt";
-    private const string IrSample = "demo_ftir_polymer.csv";
+    private const string HeatingSample = "demo_heating.txt";
+    private const string CoolingSample = "demo_cooling.txt";
+    private const string IrSample = "demo_ftir_after.csv";
 
     public static ScreenshotScenario[] All { get; } =
     {
@@ -110,30 +110,6 @@ internal static class SpectrumScenarios
             ?? throw new InvalidOperationException("ShowIrPeakCheckBox が見つからない。");
         showIrPeakCheckBox.IsChecked = true;
 
-        // この同梱サンプルは既定の「最大マーカー数」(5) だと、生データの端 (約500-560 cm-1) に
-        // ある装置由来のアーティファクトスパイクだけで上位 4 枠を使い切ってしまい、
-        // 600-4000 cm-1 の可視範囲内に残るピークが 1 個だけになってしまう (実測で確認済み)。
-        // 「最大マーカー数」欄を無制限 (0) に広げると、既定の検出閾値・突出度のままでも
-        // 可視範囲内の残り 2 個 (1065.9 / 1637.5 cm-1) が追加で表示される。検出パラメータの
-        // 既定値そのもの (AXAML) は変更せず、既存 TextBox への入力操作として行う。
-        var irPeakCountTextBox = window.FindControl<TextBox>("IrPeakCountTextBox")
-            ?? throw new InvalidOperationException("IrPeakCountTextBox が見つからない。");
-        irPeakCountTextBox.Text = "0";
-
-        window.PlotCurrentDataset();
-        await ShotContext.SettleAsync();
-
-        // 元データの端に装置由来のアーティファクトスパイクがあり、自動レンジだと Y 軸が
-        // 極端に伸びて使えない画になる (前回の手動撮影で踏んだ実績のある罠)。
-        // 仕上げタブの軸範囲パネルへ直接値を書き込み、internal 化した PlotCurrentDataset() を
-        // 呼んで手動範囲を確定反映させる (AxisRangePanel.AxisRangeCommitted は外部から
-        // 発火できないイベントのため、コミット相当の再描画をここで代替する)。
-        SwitchToFormatTab(window);
-
-        var axisRangePanel = window.FindControl<LabPlot.Core.Avalonia.Controls.AxisRangePanel>("AxisRangePanel")
-            ?? throw new InvalidOperationException("AxisRangePanel が見つからない。");
-        axisRangePanel.SetXValues(600, 4000);
-        axisRangePanel.SetYValues(0, 110);
         window.PlotCurrentDataset();
         await ShotContext.SettleAsync();
 
