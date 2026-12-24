@@ -703,13 +703,3 @@ distribution, and incorporated user feedback from real-machine validation.
 
 Initial tagged release of the WPF mainline. See `git log v1.1.0` for the full
 list of changes leading up to it.
-
-[1.4.0]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.4.0
-[1.3.5]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.5
-[1.3.4]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.4
-[1.3.3]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.3
-[1.3.2]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.2
-[1.3.1]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.1
-[1.3.0]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.3.0
-[1.2.0]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.2.0
-[1.1.0]: https://github.com/arimineyuragi/LabPlot/releases/tag/v1.1.0
