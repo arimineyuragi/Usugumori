@@ -3698,6 +3698,7 @@ public partial class MainWindow : Window, IPortalFileOpener
             line.LegendText = string.Empty;
 
             var text = _spectrumPlot.Plot.Add.Text(assignment.Label, assignment.CenterWavenumber, labelY);
+            text.LabelFontName = ScottPlot.Fonts.Detect(assignment.Label);
             text.LabelFontColor = color;
             text.LabelFontSize = 9;
             text.LabelAlignment = ScottPlot.Alignment.UpperCenter;
@@ -3850,6 +3851,8 @@ public partial class MainWindow : Window, IPortalFileOpener
         if (labelY > axisLimits.Top) labelY = displayY - labelOffset;
 
         var text = _spectrumPlot.Plot.Add.Text(labelText, wavenumberCm1, labelY);
+        // 既定フォントには上付きマイナスや日本語が無いことがある
+        text.LabelFontName = ScottPlot.Fonts.Detect(labelText);
         text.LabelFontColor = color;
         text.LabelFontSize = 10;
         text.LabelAlignment = ScottPlot.Alignment.LowerCenter;
